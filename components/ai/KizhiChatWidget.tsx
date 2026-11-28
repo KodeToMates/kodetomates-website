@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { KizhiChatTrigger } from './KizhiChatTrigger';
 import { KizhiChatWindow } from './KizhiChatWindow';
+import { FloatingInstagramButton } from '@/components/common/FloatingInstagramButton';
 import { ChatMessage } from './types';
 import { INITIAL_GREETING_MESSAGE, sendChatMessage } from '@/lib/ai/kizhiService';
 
@@ -77,6 +78,8 @@ export function KizhiChatWidget() {
 
   return (
     <>
+      <FloatingInstagramButton isVisible={!isOpen} />
+
       <KizhiChatTrigger
         isOpen={isOpen}
         onToggle={handleToggle}
