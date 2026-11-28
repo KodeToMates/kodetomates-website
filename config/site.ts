@@ -14,6 +14,8 @@ export const siteConfig = {
   tagline: 'Build Together. Learn Together.',
   links: {
     instagram: 'https://www.instagram.com/kodetomates/',
+    instagramHandle: 'kodetomates',
+    instagramDm: 'https://ig.me/m/kodetomates',
   },
   contact: {
     email: 'contact@kodetomates.in',
