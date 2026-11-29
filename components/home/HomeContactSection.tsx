@@ -109,15 +109,27 @@ export function HomeContactSection() {
     <section
       id="contact"
       aria-label="Contact KodeToMates"
-      className="relative z-10 w-full bg-[#0C0B0A] py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 selection:bg-[#E4521B]/30 selection:text-white"
+      className="relative z-10 w-full overflow-hidden bg-[#0C0B0A] py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 selection:bg-[#E4521B]/30 selection:text-white"
     >
+      {/* Full-Section Background Photography */}
+      <div className="absolute inset-0 z-0 pointer-events-none select-none">
+        <Image
+          src="/Image-v1/about_page/build.jpg"
+          alt="KodeToMates collaborative engineering workspace"
+          fill
+          sizes="100vw"
+          className="object-cover object-center filter brightness-[0.55] contrast-[1.08] scale-[1.03]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0C0B0A]/70 via-[#0C0B0A]/45 to-[#0C0B0A]/85" />
+      </div>
+
       {/* --- CENTERED CARD CONTAINER WITH FULL BACKGROUND IMAGE --- */}
       <motion.div
         initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 32 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-60px' }}
         transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-        className="relative w-full max-w-[1320px] mx-auto rounded-[28px] sm:rounded-[36px] lg:rounded-[44px] overflow-hidden bg-[#0C0B0A] border border-[#302A25] shadow-[0_24px_70px_-15px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.06)]"
+        className="relative z-10 w-full max-w-[1320px] mx-auto rounded-[28px] sm:rounded-[36px] lg:rounded-[44px] overflow-hidden bg-[#0C0B0A]/75 backdrop-blur-sm border border-[#302A25] shadow-[0_24px_70px_-15px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.06)]"
       >
         {/* Subtle top rim light accent */}
         <div className="absolute top-0 inset-x-12 h-[1px] bg-gradient-to-r from-transparent via-white/25 to-transparent pointer-events-none z-20" />
@@ -128,20 +140,20 @@ export function HomeContactSection() {
         <div className="absolute inset-0 z-0 pointer-events-none select-none">
           <Image
             src="/Image-v1/contact-us.jpg"
-            alt="Scenic path representing your digital engineering journey with KodeToMates"
+            alt="Founders collaborating at a table representing your journey with KodeToMates"
             fill
             sizes="(max-width: 1320px) 100vw, 1320px"
-            className="object-cover object-[center_38%] filter brightness-[0.32] contrast-[1.14] scale-[1.02]"
+            className="object-cover object-[center_35%] filter brightness-[0.68] contrast-[1.08] scale-[1.02]"
             priority
           />
 
-          {/* Cinematic Vignette Overlays for deep atmospheric contrast */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0C0B0A]/92 via-[#0C0B0A]/75 to-[#0C0B0A]/95 z-10" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0C0B0A]/95 via-[#0C0B0A]/80 to-[#0C0B0A]/90 z-10" />
+          {/* Balanced Gradient Scrim for readability without hiding the photo */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0C0B0A]/85 via-[#0C0B0A]/52 to-[#0C0B0A]/68 z-10" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0C0B0A]/75 via-transparent to-[#0C0B0A]/60 z-10" />
 
           {/* Ambient warm brand coral glow */}
-          <div className="absolute top-1/2 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[360px] bg-[#E4521B]/15 rounded-full blur-[140px] pointer-events-none z-10" />
-          <div className="absolute bottom-0 right-1/4 w-[400px] h-[250px] bg-[#FF914D]/10 rounded-full blur-[120px] pointer-events-none z-10" />
+          <div className="absolute top-1/2 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[360px] bg-[#E4521B]/18 rounded-full blur-[140px] pointer-events-none z-10" />
+          <div className="absolute bottom-0 right-1/4 w-[400px] h-[250px] bg-[#FF914D]/12 rounded-full blur-[120px] pointer-events-none z-10" />
         </div>
 
         {/* ========================================================
@@ -149,17 +161,14 @@ export function HomeContactSection() {
            ======================================================== */}
         <div className="relative z-10 p-6 sm:p-10 lg:p-14 xl:p-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-16 items-start">
-            
+
             {/* ========================================================
                 LEFT COLUMN: Headline, Story & Trust Indicators
                ======================================================== */}
             <div className="lg:col-span-5 xl:col-span-5 flex flex-col justify-between h-full pt-2">
               <div>
                 {/* Eyebrow Badge (MANDATORY RULE: font-sans font-semibold text-xs tracking-wider uppercase text-[#E4521B]) */}
-                <div className="inline-flex items-center gap-2 font-sans font-semibold text-xs sm:text-[13px] tracking-wider uppercase text-[#E4521B] px-3.5 py-1.5 rounded-full bg-[#E4521B]/10 border border-[#E4521B]/25 mb-4 sm:mb-5 backdrop-blur-md">
-                  <span className="w-2 h-2 rounded-full bg-[#E4521B] animate-pulse" />
-                  <span>DIRECT COLLABORATION // CONTACT</span>
-                </div>
+
 
                 {/* Section Heading (MANDATORY RULE: font-sans font-bold tracking-[-0.03em] leading-[1.08-1.14]) */}
                 <h2 className="font-sans text-[clamp(2.3rem,4vw,3.6rem)] font-bold text-white leading-[1.08] tracking-[-0.03em] mb-4 sm:mb-5">
@@ -171,7 +180,7 @@ export function HomeContactSection() {
 
                 {/* Body Copy (MANDATORY RULE: font-sans leading-relaxed text-[#6B645E] / high contrast #D6CFC9 on dark) */}
                 <p className="font-sans text-[15px] sm:text-[16px] text-[#D6CFC9] leading-relaxed mb-8 max-w-md">
-                  Whether you have a breakthrough product idea, need high-performance web development, or want to collaborate with our engineering team — we confirm availability within 24 hours.
+                  Whether you have a breakthrough product idea, need high-performance web development, or want to collaborate with our engineering team - we confirm availability within 24 hours.
                 </p>
 
                 {/* Feature Value Props */}
@@ -214,7 +223,7 @@ export function HomeContactSection() {
 
                 <div className="flex items-center justify-between pt-2 border-t border-white/10 text-xs">
                   <span className="text-white/85 font-mono text-[12px] sm:text-[13px]">
-                    hello@kodetomates.com
+                    kodetomates@gmail.com
                   </span>
                   <button
                     type="button"
@@ -407,9 +416,8 @@ export function HomeContactSection() {
                             onChange={handleChange}
                             required
                             disabled={status === 'submitting'}
-                            className={`w-full px-4 py-3 pr-10 rounded-2xl bg-[#1D1B19] border border-white/15 text-sm sm:text-[14.5px] font-sans transition-all duration-200 focus:outline-none focus:border-[#E4521B] focus:ring-2 focus:ring-[#E4521B]/30 disabled:opacity-60 appearance-none cursor-pointer ${
-                              formData.subject ? 'text-white' : 'text-neutral-400'
-                            }`}
+                            className={`w-full px-4 py-3 pr-10 rounded-2xl bg-[#1D1B19] border border-white/15 text-sm sm:text-[14.5px] font-sans transition-all duration-200 focus:outline-none focus:border-[#E4521B] focus:ring-2 focus:ring-[#E4521B]/30 disabled:opacity-60 appearance-none cursor-pointer ${formData.subject ? 'text-white' : 'text-neutral-400'
+                              }`}
                           >
                             <option value="" disabled className="text-neutral-400 bg-[#1D1B19]">
                               Choose your topic...
