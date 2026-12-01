@@ -21,6 +21,7 @@ import {
 } from '@/types/contact'
 import { validateContactForm } from '@/lib/validations/contact'
 import { submitContactRequest } from '@/lib/api/contact'
+import { TurnstileWidget, useTurnstileField } from '@/components/common/TurnstileWidget'
 
 export function ContactForm() {
   const [formData, setFormData] = useState<ContactFormData>(initialContactFormData)
@@ -28,6 +29,17 @@ export function ContactForm() {
   const [errorMessage, setErrorMessage] = useState('')
   const [serverSuccessMessage, setServerSuccessMessage] = useState('')
   const [copied, setCopied] = useState(false)
+  const {
+    widgetRef: turnstileRef,
+    token: turnstileToken,
+    handleTokenChange: handleTurnstileTokenChange,
+    reset: resetTurnstile,
+  } = useTurnstileField(() => {
+    if (status === 'error') {
+      setStatus('idle')
+      setErrorMessage('')
+    }
+  })
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText('hello@kodetomates.com')
@@ -57,6 +69,12 @@ export function ContactForm() {
       return
     }
 
+    if (!turnstileToken) {
+      setStatus('error')
+      setErrorMessage('Please complete the "Verify you are human" check before submitting.')
+      return
+    }
+
     setStatus('submitting')
     setErrorMessage('')
 
@@ -68,6 +86,8 @@ export function ContactForm() {
       message: formData.message.trim() || formData.subject.trim(),
       leadSource: 'KodeToMates Website (/contact)',
       tenantName: 'Kodetomates Website',
+      turnstileToken,
+      turnstileAction: 'contact-page',
     }
 
     if (formData.phone.trim()) {
@@ -89,6 +109,8 @@ export function ContactForm() {
           : 'Failed to submit contact request. Please try again later.'
       setStatus('error')
       setErrorMessage(message)
+    } finally {
+      resetTurnstile()
     }
   }
 
@@ -97,6 +119,7 @@ export function ContactForm() {
     setStatus('idle')
     setErrorMessage('')
     setServerSuccessMessage('')
+    resetTurnstile()
   }
 
   return (
@@ -308,12 +331,25 @@ export function ContactForm() {
                 />
               </div>
 
+              {/* Cloudflare Turnstile Bot Verification */}
+              <TurnstileWidget
+                ref={turnstileRef}
+                action="contact-page"
+                theme="light"
+                onTokenChange={handleTurnstileTokenChange}
+                onError={() => {
+                  setStatus('error')
+                  setErrorMessage('Human verification widget failed to load. Please refresh and try again.')
+                }}
+                className="pt-1"
+              />
+
               {/* Row 5: Submit Action (Split Pill Button + Arrow Circle matching screenshot) */}
               <div className="flex items-center gap-2.5 pt-2">
                 <button
                   type="submit"
-                  disabled={status === 'submitting'}
-                  className="btn-dark-coral group inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full font-sans font-semibold text-sm sm:text-[15px]"
+                  disabled={status === 'submitting' || !turnstileToken}
+                  className="btn-dark-coral group inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full font-sans font-semibold text-sm sm:text-[15px] disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   {status === 'submitting' ? (
                     <>
@@ -327,9 +363,9 @@ export function ContactForm() {
 
                 <button
                   type="submit"
-                  disabled={status === 'submitting'}
+                  disabled={status === 'submitting' || !turnstileToken}
                   aria-label="Submit Message"
-                  className="btn-dark-coral w-12 h-12 rounded-full flex items-center justify-center group shrink-0"
+                  className="btn-dark-coral w-12 h-12 rounded-full flex items-center justify-center group shrink-0 disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </button>
