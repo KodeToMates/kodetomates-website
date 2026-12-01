@@ -6,7 +6,7 @@ import {
   SeoScrollVelocity,
   SeoWhatIsIncluded,
   SeoDeliverablesTimeline,
-  SeoTestimonials,
+  // SeoTestimonials,
   SeoFinalCTA,
   SeoFAQ,
 } from '@/components/seo'
@@ -45,8 +45,8 @@ export default function SEOPage() {
       {/* 5. What SEO Can Include - Structured Deliverables Timeline ("Our SEO approach") */}
       <SeoDeliverablesTimeline />
 
-      {/* 5. Client Testimonials - Home Page Testimonials UI with SEO Props */}
-      <SeoTestimonials />
+      {/* 5. Client Testimonials - Home Page Testimonials UI with SEO Props (temporarily hidden) */}
+      {/* <SeoTestimonials /> */}
 
       {/* 6. Call to Action - Common CTA UI with SEO Props */}
       <SeoFinalCTA />
