@@ -10,7 +10,7 @@ import {
   WhatWeDoCTA,
 } from '@/components/what-we-do'
 import { HeroTicker } from '@/components/home/HeroTicker'
-import { TestimonialsSection } from '@/components/home/TestimonialsSection'
+// import { TestimonialsSection } from '@/components/home/TestimonialsSection'
 import { WhatWeDoSchema } from '@/components/schema'
 import { WHAT_WE_DO_TICKER_PHRASES } from '@/config/what-we-do'
 
@@ -48,8 +48,8 @@ export default function WhatWeDoPage() {
       {/* 6. Service Decision Guide ("Where Should You Begin?") */}
       <ServiceDecisionGuide />
 
-      {/* 7. Client Proof & Testimonials */}
-      <TestimonialsSection
+      {/* 7. Client Proof & Testimonials (temporarily hidden) */}
+      {/* <TestimonialsSection
         id="testimonials"
         eyebrow="CLIENT IMPACT & VOICES"
         headingLines={[
@@ -59,7 +59,7 @@ export default function WhatWeDoPage() {
         description="See what founders, engineering leaders, and families say about working with KodeToMates across our design, engineering, and digital event disciplines."
         theme="light"
         wrapperBg="bg-white"
-      />
+      /> */}
 
       {/* 8. Frequently Asked Questions */}
       <WhatWeDoFAQ />

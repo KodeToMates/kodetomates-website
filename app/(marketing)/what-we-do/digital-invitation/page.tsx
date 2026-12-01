@@ -4,7 +4,7 @@ import {
   DigitalInvitationScrollShowcase,
   EveryScreenShowcaseSection,
   CelebrationCategoriesSection,
-  TestimonialsSection,
+  // TestimonialsSection,
   DigitalInvitationFAQ,
 } from '@/components/digital-invitation'
 import { ServiceSchema } from '@/components/schema'
@@ -39,8 +39,8 @@ export default function DigitalInvitationPage() {
       {/* Find the Perfect Invitation for Your Celebration Showcase */}
       <CelebrationCategoriesSection />
 
-      {/* Loved by families on Google (Testimonials & Reviews) */}
-      <TestimonialsSection />
+      {/* Loved by families on Google (Testimonials & Reviews — temporarily hidden) */}
+      {/* <TestimonialsSection /> */}
 
       {/* Frequently Asked Questions (Official KodeToMates FAQ UI) */}
       <DigitalInvitationFAQ />

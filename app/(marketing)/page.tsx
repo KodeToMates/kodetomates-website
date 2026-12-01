@@ -5,7 +5,7 @@ import { WhatIsKodeToMates } from '@/components/home/WhatIsKodeToMates'
 import { WhatWeDo } from '@/components/home/WhatWeDo'
 import { BuiltByKodeToMates } from '@/components/home/BuiltByKodeToMates'
 import { OurClientsWebsites } from '@/components/home/OurClientsWebsites'
-import { TestimonialsSection } from '@/components/home/TestimonialsSection'
+// import { TestimonialsSection } from '@/components/home/TestimonialsSection'
 import { DataLivePartnerSection } from '@/components/home/DataLivePartnerSection'
 import { TechnologiesSection } from '@/components/home/TechnologiesSection'
 import { FinalCTASection } from '@/components/home/FinalCTASection'
@@ -65,15 +65,15 @@ export default function HomePage() {
         <OurClientsWebsites />
       </LazySection>
 
-      {/* Section 4: Testimonials */}
-      <LazySection
+      {/* Section 4: Testimonials (temporarily hidden) */}
+      {/* <LazySection
         title="Testimonials"
         tag="COMMUNITY:VOICES"
         minHeight="600px"
         skeletonCards={1}
       >
         <TestimonialsSection wrapperBg="bg-[#12111A]" />
-      </LazySection>
+      </LazySection> */}
 
       {/* Section 5: Power BI & BI Partner Spotlight (DataLive Intelligence) */}
       <LazySection
