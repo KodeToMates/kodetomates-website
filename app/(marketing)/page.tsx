@@ -85,7 +85,18 @@ export default function HomePage() {
         <DataLivePartnerSection />
       </LazySection>
 
-      {/* Section 6: Join KodeToMates CTA */}
+      {/* Section 6: Frequently Asked Questions (FAQ) — rendered immediately in SSR HTML before final CTA */}
+      <LazySection
+        title="FAQ"
+        tag="KNOWLEDGE:FAQ"
+        minHeight="460px"
+        skeletonCards={2}
+        immediate={true}
+      >
+        <FAQSection />
+      </LazySection>
+
+      {/* Section 7: Join KodeToMates CTA */}
       <LazySection
         title="Join KodeToMates"
         tag="COMMUNITY:ONBOARDING"
@@ -93,16 +104,6 @@ export default function HomePage() {
         skeletonCards={1}
       >
         <FinalCTASection />
-      </LazySection>
-
-      {/* Section 7: Frequently Asked Questions (FAQ) */}
-      <LazySection
-        title="FAQ"
-        tag="KNOWLEDGE:FAQ"
-        minHeight="460px"
-        skeletonCards={2}
-      >
-        <FAQSection />
       </LazySection>
 
       {/* Section 8: Contact Us (Directly above/before the footer) */}

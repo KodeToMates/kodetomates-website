@@ -1,10 +1,12 @@
 import React from 'react'
 import { siteConfig } from '@/config/site'
-import { WHAT_WE_DO_FAQS, SERVICE_PILLARS } from '@/config/what-we-do'
+import { SERVICE_PILLARS } from '@/config/what-we-do'
+import { getPageFaq } from '@/data/faq'
 
 export function WhatWeDoSchema() {
   const baseUrl = siteConfig.url
   const pageUrl = `${baseUrl}/what-we-do`
+  const whatWeDoFaq = getPageFaq('what-we-do')
 
   const webPageEntity = {
     '@type': 'WebPage',
@@ -41,7 +43,7 @@ export function WhatWeDoSchema() {
   const faqEntity = {
     '@type': 'FAQPage',
     '@id': `${pageUrl}/#faq`,
-    mainEntity: WHAT_WE_DO_FAQS.map((item) => ({
+    mainEntity: whatWeDoFaq.items.map((item) => ({
       '@type': 'Question',
       name: item.question,
       acceptedAnswer: {

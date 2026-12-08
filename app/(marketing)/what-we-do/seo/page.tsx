@@ -48,11 +48,11 @@ export default function SEOPage() {
       {/* 5. Client Testimonials - Home Page Testimonials UI with SEO Props (temporarily hidden) */}
       {/* <SeoTestimonials /> */}
 
-      {/* 6. Call to Action - Common CTA UI with SEO Props */}
-      <SeoFinalCTA />
-
-      {/* 7. Frequently Asked Questions - Common FAQ UI */}
+      {/* 6. Frequently Asked Questions - Common FAQ UI (before final CTA) */}
       <SeoFAQ />
+
+      {/* 7. Call to Action - Common CTA UI with SEO Props */}
+      <SeoFinalCTA />
     </main>
   )
 }

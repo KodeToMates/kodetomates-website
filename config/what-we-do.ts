@@ -364,36 +364,3 @@ export const SERVICE_DECISION_ITEMS: ServiceDecisionItem[] = [
     ctaText: 'Explore Invitations',
   },
 ]
-
-export const WHAT_WE_DO_FAQS = [
-  {
-    question: 'Which service should we start with?',
-    answer:
-      'If you have an existing site with traffic, a Website Redesign or Technical SEO Sprint usually yields the fastest return. If you are launching a new product or brand, our custom Website Development gives you a high-performance foundation from day one. Reach out and our team will recommend the most direct path based on your goals.',
-  },
-  {
-    question: 'Will our Google rankings drop if we redesign our website?',
-    answer:
-      'No. We follow a strict zero-downtime SEO preservation protocol. We audit all current indexed URLs, implement 1:1 301 redirect mappings, preserve essential title and header hierarchy, and upgrade your site to sub-second Core Web Vitals, which typically boosts search rankings post-launch.',
-  },
-  {
-    question: 'What tech stack does KodeToMates use to build websites?',
-    answer:
-      'We primarily architect with Next.js 16 (App Router), React, TypeScript, and Tailwind CSS, backed by edge platforms like Vercel and Cloudflare. For databases and backends, we integrate PostgreSQL, Supabase, Prisma, and tailored headless CMS systems like Sanity or Strapi.',
-  },
-  {
-    question: 'How long does a typical project take from start to finish?',
-    answer:
-      'Digital Invitations take just 2–3 business days. Focused SEO sprints take 2–4 weeks. A full custom Website Development or Redesign typically spans 4 to 8 weeks depending on the complexity of pages, CMS integration, and custom animations.',
-  },
-  {
-    question: 'Can our internal team easily update text and images after launch?',
-    answer:
-      'Yes. Every website we build can be connected to an intuitive headless CMS or visual content dashboard. We also provide full documentation and walkthroughs so your team can publish blog posts, update copy, and manage team members without touching code.',
-  },
-  {
-    question: 'Do you offer ongoing support, maintenance, and SEO retainers?',
-    answer:
-      'Yes. We provide continuous maintenance, security patching, uptime monitoring, and monthly SEO growth retainers to ensure your platform consistently converts and ranks as your company grows.',
-  },
-]
