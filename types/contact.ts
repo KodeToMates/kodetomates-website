@@ -26,6 +26,8 @@ export const initialContactFormData: ContactFormData = {
   message: '',
 }
 
+export type ContactTurnstileAction = 'home-contact' | 'contact-page' | 'enquiry-modal'
+
 export interface ContactRequestPayload {
   fullName: string
   email: string
@@ -35,6 +37,8 @@ export interface ContactRequestPayload {
   message: string
   leadSource?: string
   tenantName?: string
+  turnstileToken: string
+  turnstileAction: ContactTurnstileAction
 }
 
 export interface ContactSuccessResponse {

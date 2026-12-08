@@ -2,30 +2,26 @@
 
 import React from 'react'
 import { FAQSection as CommonFAQSection } from '@/components/common/faq'
-import { WHAT_WE_DO_FAQS, WHAT_WE_DO_TICKER_PHRASES } from '@/config/what-we-do'
+import { getPageFaq } from '@/data/faq'
 
 export function WhatWeDoFAQ() {
-  const formattedItems = WHAT_WE_DO_FAQS.map((faq) => ({
-    question: faq.question,
-    answer: faq.answer,
-    category: 'General',
-  }))
+  const whatWeDoFaq = getPageFaq('what-we-do')
 
   return (
     <CommonFAQSection
       id="faq"
-      items={formattedItems}
-      categories={['General']}
-      ticker={WHAT_WE_DO_TICKER_PHRASES}
-      eyebrow="FREQUENTLY ASKED QUESTIONS"
-      headline='Clear answers on workflows.\n<span style="color: var(--color-primary-orange)">Transparency across every pillar.</span>'
-      intro="Everything you need to know about our project timelines, engineering standards, SEO preservation, and pricing models."
+      items={whatWeDoFaq.items}
+      categories={whatWeDoFaq.categories}
+      ticker={whatWeDoFaq.ticker}
+      eyebrow={whatWeDoFaq.eyebrow ?? 'FREQUENTLY ASKED QUESTIONS'}
+      headline={whatWeDoFaq.headline}
+      intro={whatWeDoFaq.intro}
       showAccentLine={true}
       slit={0}
       search={true}
-      searchLabel="Search capabilities, workflows & FAQs..."
+      searchLabel="Search services, scope & FAQs..."
       contact={{
-        prompt: 'Have a custom inquiry or enterprise requirement?',
+        prompt: 'Have a custom inquiry or project idea?',
         label: 'Schedule a Consultation',
         href: '/contact',
       }}

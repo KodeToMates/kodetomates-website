@@ -82,8 +82,9 @@ export function getPageFaq(pageKey: string): PageFaqConfig {
 /** Helper function to retrieve consolidated FAQs across all pages directly from faq.json */
 export function getAllPagesFaq() {
   const pageConfigs: Record<string, { label: string }> = {
-    home: { label: 'General & Community' },
+    home: { label: 'Home & General' },
     about: { label: 'About Us' },
+    'what-we-do': { label: 'What We Do' },
     'website-dev': { label: 'Website Dev' },
     'website-redesign': { label: 'Website Redesign' },
     seo: { label: 'SEO & Optimization' },

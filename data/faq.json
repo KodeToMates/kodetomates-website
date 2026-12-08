@@ -1,343 +1,389 @@
 {
   "categories": [
     "About",
-    "Community",
-    "Membership",
-    "Learning",
-    "Projects",
-    "Support"
+    "Services",
+    "Startups",
+    "Pricing",
+    "Why Us"
   ],
   "ticker": [
-    "LEARN TOGETHER",
-    "BUILD REAL PRODUCTS",
-    "COLLABORATE AS A TEAM",
-    "GROW & LEAD",
-    "100% PRACTICAL",
-    "OPEN SOURCE REPOSITORIES",
-    "VERIFIABLE PROOF OF WORK"
+    "GEN Z DIGITAL STUDIO",
+    "WEBSITE DEVELOPMENT",
+    "WEBSITE REDESIGN",
+    "SEO & DIGITAL GROWTH",
+    "CUSTOM DIGITAL INVITATIONS",
+    "STARTING AT ₹2,499",
+    "BUILT TO PROVE OUR CRAFT"
   ],
   "items": [
     {
       "id": "what-is-kodetomates",
       "question": "What is KodeToMates?",
-      "answer": "KodeToMates is an open ecosystem designed for developers, builders, and creative technologists who want to break beyond passive tutorials. We bridge the critical gap between understanding syntax and shipping production-grade software through active pair-coding, collaborative GitHub repositories, and peer code reviews.",
+      "answer": "KodeToMates is a Gen Z-led digital engineering studio focused on building websites, improving digital experiences, and helping ideas become reality through technology.",
       "category": "About"
     },
     {
-      "id": "who-can-join",
-      "question": "Who can join KodeToMates?",
-      "answer": "Anyone passionate about building, learning, and creating technology can join. Whether you are a student, self-taught builder, frontend developer, backend engineer, AI researcher, or UI/UX designer — there is an active space for you to build and collaborate.",
-      "category": "Community"
+      "id": "what-services-does-kodetomates-offer",
+      "question": "What services does KodeToMates offer?",
+      "answer": "We offer website development, website redesign, SEO and digital growth, and custom digital invitations.",
+      "category": "Services"
     },
     {
-      "id": "is-it-free",
-      "question": "Is KodeToMates free to join?",
-      "answer": "Yes, 100%! Joining our core community, discussions, open-source repositories, and weekly collaborative workshops is completely free.",
-      "category": "Membership"
+      "id": "suitable-for-startups-and-small-businesses",
+      "question": "Is KodeToMates suitable for startups and small businesses?",
+      "answer": "Absolutely. We love working with people who have ideas to bring online, whether you're starting a business, growing a brand, or building something new.",
+      "category": "Startups"
     },
     {
-      "id": "learning-resources",
-      "question": "What kind of learning resources are available?",
-      "answer": "We provide curated roadmaps, production codebases, architecture teardowns, live workshops, code reviews, and community-driven documentation across full-stack web, generative AI agents, and systems design.",
-      "category": "Learning"
+      "id": "how-much-does-a-website-cost",
+      "question": "How much does a website cost?",
+      "answer": "Our website development starts at ₹2,499. That's a starting point, not a fixed price—your final cost depends on what you need, the features, and the complexity of your website.",
+      "category": "Pricing"
     },
     {
-      "id": "real-projects",
-      "question": "Can I work on real production software?",
-      "answer": "Absolutely. Practical execution is our cornerstone. You can initiate your own project, join existing community sprints, build developer utilities, or contribute to deployed open-source tools to build verifiable proof of work.",
-      "category": "Projects"
-    },
-    {
-      "id": "how-to-connect",
-      "question": "How do I connect and collaborate with other members?",
-      "answer": "Through our active Discord and Slack channels, weekly demo sprints, pair programming rooms, and collaborative project repositories where you experience the same workflows used by high-performing tech teams.",
-      "category": "Community"
-    },
-    {
-      "id": "mentorship-support",
-      "question": "Who can I contact for mentorship and support?",
-      "answer": "Our maintainers and community mentors are active daily in our discussion channels. You can also reach out directly through our Contact page for guidance, technical reviews, or partnership inquiries.",
-      "category": "Support"
+      "id": "why-choose-kodetomates",
+      "question": "Why choose KodeToMates?",
+      "answer": "We're young, curious, and serious about building. We won't pretend to know everything—but give us a challenge, and we'll put our skills, creativity, and commitment into proving what we can do.",
+      "category": "Why Us"
     }
   ],
   "pages": {
     "home": {
       "eyebrow": "QUICK ANSWERS & FAQ",
       "headline": "Frequently asked questions.\n<span style=\"color: var(--color-primary-orange)\">Clear answers for builders.</span>",
-      "intro": "Find quick answers regarding our community sprints, live pair-coding sessions, practical learning roadmaps, and verifiable proof of work."
+      "intro": "Find clear answers about KodeToMates, our digital engineering services, starting pricing, and how we help startups and brands build online."
+    },
+    "about": {
+      "eyebrow": "FREQUENTLY ASKED QUESTIONS",
+      "headline": "Got questions?\n<span style=\"color: #E4521B\">Everything you need to know about us.</span>",
+      "intro": "Learn how KodeToMates started, who is behind the studio, how we combine engineering and community, and what drives our mindset.",
+      "categories": [
+        "Origin",
+        "Team",
+        "Model",
+        "Experience",
+        "Mindset"
+      ],
+      "ticker": [
+        "GEN Z BUILDERS",
+        "LEARN TOGETHER · BUILD TOGETHER",
+        "DIGITAL STUDIO & COMMUNITY",
+        "WORK THAT SPEAKS FOR ITSELF",
+        "CURIOUS ABOUT TECHNOLOGY"
+      ],
+      "items": [
+        {
+          "id": "about-how-did-kodetomates-start",
+          "question": "How did KodeToMates start?",
+          "answer": "KodeToMates started with a shared interest in technology, creativity, and building things that actually work. We want to turn our skills and ideas into useful digital experiences.",
+          "category": "Origin"
+        },
+        {
+          "id": "about-who-is-behind",
+          "question": "Who is behind KodeToMates?",
+          "answer": "We're a Gen Z team of technology enthusiasts and builders who believe skills grow faster when you put them to work on real challenges.",
+          "category": "Team"
+        },
+        {
+          "id": "about-agency-or-community",
+          "question": "Is KodeToMates an agency or a community?",
+          "answer": "We're building both a digital engineering studio and a technology-driven community—creating digital solutions while encouraging people to learn, collaborate, and build together.",
+          "category": "Model"
+        },
+        {
+          "id": "about-industry-experience",
+          "question": "Do you have years of industry experience?",
+          "answer": "We're at the beginning of our journey. Instead of claiming years of experience we haven't earned, we're focused on building, improving our craft, and delivering work that speaks for itself.",
+          "category": "Experience"
+        },
+        {
+          "id": "about-what-makes-different",
+          "question": "What makes KodeToMates different?",
+          "answer": "Our mindset. We're open to new ideas, curious about technology, and ready to take on challenges. We believe a good idea deserves a chance, not just a big agency name.",
+          "category": "Mindset"
+        }
+      ]
+    },
+    "what-we-do": {
+      "eyebrow": "FREQUENTLY ASKED QUESTIONS",
+      "headline": "Clear answers on our services.\n<span style=\"color: var(--color-primary-orange)\">Find the right path to build.</span>",
+      "intro": "Explore the services we offer, how we help turn early ideas into concrete plans, and how to pick the right service for your goals.",
+      "categories": [
+        "Services",
+        "Ideas & Scope",
+        "Custom Work",
+        "Choosing a Service",
+        "Getting Started"
+      ],
+      "ticker": [
+        "WEBSITE DEVELOPMENT",
+        "WEBSITE REDESIGN",
+        "SEO & DIGITAL GROWTH",
+        "DIGITAL INVITATIONS",
+        "CUSTOM SOLUTIONS"
+      ],
+      "items": [
+        {
+          "id": "what-we-do-services",
+          "question": "What services can I get from KodeToMates?",
+          "answer": "We currently offer website development, website redesign, SEO and digital growth, and digital invitations.",
+          "category": "Services"
+        },
+        {
+          "id": "what-we-do-idea-only",
+          "question": "Can you help if I only have an idea and not a complete plan?",
+          "answer": "Yes. You don't need everything figured out. Share your idea with us, and we'll help understand your goals and work out the right direction.",
+          "category": "Ideas & Scope"
+        },
+        {
+          "id": "what-we-do-custom-solution",
+          "question": "Can I request a custom solution?",
+          "answer": "Yes. We can discuss your requirements and explore a solution based on your goals, functionality, and budget.",
+          "category": "Custom Work"
+        },
+        {
+          "id": "what-we-do-choose-service",
+          "question": "How do I choose the right service?",
+          "answer": "If you need a new website, choose Website Development. If you already have one that needs improvement, choose Website Redesign. If you want to improve your search visibility, explore SEO & Digital Growth. For online event invitations, choose Digital Invitations.",
+          "category": "Choosing a Service"
+        },
+        {
+          "id": "what-we-do-get-started",
+          "question": "How do I get started?",
+          "answer": "Reach out through our contact page, share what you're looking to build, and we'll take it from there.",
+          "category": "Getting Started"
+        }
+      ]
     },
     "website-dev": {
       "eyebrow": "QUICK ANSWERS & FAQ",
       "headline": "Frequently Asked Questions.\n<span style=\"color: var(--color-primary-orange)\">Clear answers for your website project.</span>",
-      "intro": "Common questions about our website design and development services, scoping, responsiveness, modern standards, and delivery timelines.",
+      "intro": "Answers to common questions about website development pricing, project types, mobile responsiveness, revisions, and delivery timelines.",
       "categories": [
-        "All",
-        "Architecture",
-        "Design & Dev",
+        "Pricing",
+        "Website Types",
         "Mobile",
-        "Redesign",
-        "Standards",
+        "Small Business",
+        "Revisions",
         "Timeline"
       ],
       "ticker": [
-        "STATIC & DYNAMIC WEBSITES",
-        "RESPONSIVE ON ALL DEVICES",
-        "CLEAN ARCHITECTURE",
-        "TRANSPARENT TIMELINE",
-        "NO FLEETING GIMMICKS",
-        "MODERN DESIGN STANDARDS"
+        "STARTS AT ₹2,499",
+        "RESPONSIVE ACROSS DEVICES",
+        "BUSINESS & PORTFOLIO SITES",
+        "TRANSPARENT REVISIONS",
+        "REALISTIC TIMELINES"
       ],
       "items": [
         {
-          "id": "static-and-dynamic",
-          "question": "Do you design static and dynamic websites?",
-          "answer": "Yes. We can plan static or dynamic website experiences based on the project requirements and the functionality agreed for delivery.",
-          "category": "Architecture"
+          "id": "website-dev-cost",
+          "question": "How much does website development cost at KodeToMates?",
+          "answer": "Website development starts at ₹2,499. The price isn't fixed for every project and may change depending on the pages, features, design, and complexity.",
+          "category": "Pricing"
         },
         {
-          "id": "design-vs-development",
-          "question": "What is the difference between website design and development?",
-          "answer": "Website design focuses on the structure, appearance, and user experience. Development implements the design and builds the site’s working behaviour and functionality. Some projects include both; others may require only one.",
-          "category": "Design & Dev"
+          "id": "website-dev-types",
+          "question": "What types of websites do you build?",
+          "answer": "We build websites tailored to your requirements, such as business websites, landing pages, portfolio websites, and other custom web experiences.",
+          "category": "Website Types"
         },
         {
-          "id": "mobile-devices",
-          "question": "Will my website work on mobile devices?",
-          "answer": "Responsive behaviour is part of the design and review approach. The final result should be checked against the agreed range of devices, browsers, and features.",
+          "id": "website-dev-mobile",
+          "question": "Will my website work on mobile phones?",
+          "answer": "Yes. We aim to build responsive websites that adapt to mobile phones, tablets, laptops, and desktop screens.",
           "category": "Mobile"
         },
         {
-          "id": "redesign-existing",
-          "question": "Can you redesign an existing website?",
-          "answer": "A redesign can be scoped around the current site, what needs to improve, and which content or functionality should be retained.",
-          "category": "Redesign"
+          "id": "website-dev-startup",
+          "question": "Can you build a website for my startup or small business?",
+          "answer": "Yes. We can help startups, small businesses, creators, and individuals establish or improve their online presence.",
+          "category": "Small Business"
         },
         {
-          "id": "design-trends",
-          "question": "Do you use the latest design trends?",
-          "answer": "We follow modern design patterns where they improve clarity or usability. We prioritise the needs of your users and brand over trends that do not serve a clear purpose.",
-          "category": "Standards"
+          "id": "website-dev-changes",
+          "question": "Can I request changes during development?",
+          "answer": "Yes. Feedback and revisions are part of the development process. The scope and number of revisions will be discussed according to your project.",
+          "category": "Revisions"
         },
         {
-          "id": "project-timeline",
-          "question": "How long does a website take?",
-          "answer": "Timing depends on the number of pages, content readiness, functionality, review cycles, and project scope. A realistic timeline can be discussed after requirements are understood.",
+          "id": "website-dev-timeline",
+          "question": "How long does it take to build a website?",
+          "answer": "The timeline depends on the size of the website, required features, content readiness, and feedback. We'll provide a realistic timeline after understanding your requirements.",
           "category": "Timeline"
-        }
-      ]
-    },
-    "seo": {
-      "eyebrow": "FAQS",
-      "headline": "Frequently Asked Questions.\n<span style=\"color: var(--color-primary-orange)\">Clear answers for search optimisation.</span>",
-      "intro": "Straightforward answers about our search engine optimisation approach, realistic timelines, and practical expectations.",
-      "categories": [
-        "All",
-        "Timeline",
-        "Rankings",
-        "Scope"
-      ],
-      "ticker": [
-        "ONGOING OPTIMISATION",
-        "MEASURABLE PROGRESS",
-        "SOUND PRACTICES",
-        "PRACTICAL EXPECTATIONS",
-        "USEFUL CONTENT",
-        "TAILORED SCOPE"
-      ],
-      "items": [
-        {
-          "id": "how-long-does-seo-take",
-          "question": "How long does SEO take?",
-          "answer": "SEO usually requires ongoing work, and meaningful changes can take time. The timeline depends on the site, competition, and the improvements made.",
-          "category": "Timeline"
-        },
-        {
-          "id": "can-you-guarantee-first-page-rankings",
-          "question": "Can you guarantee first-page rankings?",
-          "answer": "No responsible SEO service can guarantee a particular ranking. The focus should be on sound practices, useful content, and measurable improvements.",
-          "category": "Rankings"
-        },
-        {
-          "id": "can-you-improve-an-existing-website",
-          "question": "Can you improve an existing website?",
-          "answer": "Yes, an existing site can be reviewed and improvements can be scoped based on its current condition and goals.",
-          "category": "Scope"
         }
       ]
     },
     "website-redesign": {
       "eyebrow": "QUICK ANSWERS & FAQ",
       "headline": "Frequently Asked Questions.\n<span style=\"color: var(--color-primary-orange)\">Clear answers for your redesign.</span>",
-      "intro": "Straightforward answers about our website redesign approach, content retention, technical rebuilds, and search equity preservation.",
+      "intro": "Clear answers on when to redesign, keeping your brand identity intact, mobile usability, speed improvements, and SEO considerations.",
       "categories": [
-        "All",
-        "Rebuild Scope",
-        "Content Migration",
-        "SEO & Visibility"
+        "When to Redesign",
+        "Brand Continuity",
+        "Mobile",
+        "Performance",
+        "SEO Impact",
+        "Rebuild Scope"
       ],
       "ticker": [
-        "REBUILD OR REFRESH",
-        "CONTENT RETENTION",
-        "SEO-AWARE MIGRATION",
-        "ZERO TECH DEBT",
-        "TRANSPARENT PROCESS",
-        "MODERN ARCHITECTURE"
+        "MODERN VISUAL DESIGN",
+        "MOBILE RESPONSIVENESS",
+        "PERFORMANCE IMPROVEMENTS",
+        "SEO-AWARE REDESIGN",
+        "REFRESH OR FULL REBUILD"
       ],
       "items": [
         {
-          "id": "new-website-from-scratch",
-          "question": "Will we need a new website from scratch?",
-          "answer": "Not always. The right approach depends on the existing site, its technology, and what needs to change. Some projects need a refresh; others need a more complete rebuild.",
+          "id": "redesign-when-to-consider",
+          "question": "When should I consider redesigning my website?",
+          "answer": "If your website looks outdated, is difficult to navigate, doesn't work well on mobile, loads slowly, or no longer reflects your brand, it may be time for a redesign.",
+          "category": "When to Redesign"
+        },
+        {
+          "id": "redesign-without-changing-business",
+          "question": "Can you redesign my existing website without changing my business?",
+          "answer": "Yes. We can improve the visual design, layout, user experience, and functionality while keeping your brand identity and business goals in mind.",
+          "category": "Brand Continuity"
+        },
+        {
+          "id": "redesign-mobile-friendly",
+          "question": "Will a redesign make my website mobile-friendly?",
+          "answer": "Mobile responsiveness can be included in the redesign so your website works better across different screen sizes and devices.",
+          "category": "Mobile"
+        },
+        {
+          "id": "redesign-speed-performance",
+          "question": "Can you improve my website's speed and performance?",
+          "answer": "We can identify potential performance issues and work on improvements such as optimized assets, efficient code, and better loading behavior, depending on the existing setup.",
+          "category": "Performance"
+        },
+        {
+          "id": "redesign-affect-google-rankings",
+          "question": "Will redesigning my website affect its Google rankings?",
+          "answer": "It can. Changes to URLs, content, metadata, internal links, or site structure can affect search visibility. We consider SEO during redesign and take appropriate precautions, but rankings cannot be guaranteed.",
+          "category": "SEO Impact"
+        },
+        {
+          "id": "redesign-complete-rebuild",
+          "question": "Do I need to rebuild my website completely?",
+          "answer": "Not necessarily. Sometimes improving the existing design and functionality is enough. We'll assess your website and suggest whether a redesign, partial improvement, or rebuild makes sense.",
           "category": "Rebuild Scope"
-        },
-        {
-          "id": "keep-existing-content",
-          "question": "Can we keep our existing content?",
-          "answer": "Where appropriate, useful content can be retained, edited, reorganised, or migrated as part of the agreed scope.",
-          "category": "Content Migration"
-        },
-        {
-          "id": "redesign-affect-seo",
-          "question": "Will the redesign affect SEO?",
-          "answer": "Changes to URLs, content, and site structure can affect search visibility. Planning redirects and preserving useful content can help reduce avoidable disruption, but outcomes cannot be guaranteed.",
-          "category": "SEO & Visibility"
         }
       ]
     },
-    "about": {
-      "eyebrow": "FREQUENTLY ASKED QUESTIONS",
-      "headline": "Got questions?\n<span style=\"color: #E4521B\">Everything you need to know about us.</span>",
-      "intro": "Find clear answers about how KodeToMates operates, how we collaborate with businesses, our engineering standards, and how builders can get involved.",
+    "seo": {
+      "eyebrow": "FAQS",
+      "headline": "Frequently Asked Questions.\n<span style=\"color: var(--color-primary-orange)\">Clear answers for search optimisation.</span>",
+      "intro": "Straightforward answers about SEO fundamentals, what our service covers, realistic timelines, ranking expectations, and improving new or existing websites.",
       "categories": [
-        "All",
-        "About KodeToMates",
-        "Client & Work",
-        "Community",
-        "Engineering"
+        "Basics",
+        "Services",
+        "Timeline",
+        "Rankings",
+        "New Websites",
+        "Existing Sites"
       ],
       "ticker": [
-        "LEARN TOGETHER · BUILD TOGETHER",
-        "FROM IDEAS TO WORKING OUTCOMES",
-        "TRANSPARENT DELIVERY MILESTONES",
-        "CLEAN CODE & MODERN ENGINEERING",
-        "OPEN COLLABORATION & SHARED CRAFT"
+        "TECHNICAL SEO FOUNDATIONS",
+        "ON-PAGE OPTIMIZATION",
+        "REALISTIC TIMELINES",
+        "LONG-TERM ORGANIC GROWTH",
+        "HONEST EXPECTATIONS"
       ],
       "items": [
         {
-          "id": "about-what-makes-different",
-          "question": "What is KodeToMates and what makes it different?",
-          "answer": "KodeToMates is an open technology ecosystem where learning meets practice. Unlike traditional tutorial sites or rigid agencies, we bring curious developers, designers, and founders together to collaborate on real projects, build production-grade web applications, and turn ideas into tangible, useful digital outcomes.",
-          "category": "About KodeToMates"
+          "id": "seo-what-is-seo",
+          "question": "What is SEO and why does my website need it?",
+          "answer": "SEO (Search Engine Optimization) helps search engines understand your website and can improve how your pages appear in search results. It helps potential customers discover your business organically.",
+          "category": "Basics"
         },
         {
-          "id": "about-work-with-businesses",
-          "question": "How do you work with businesses and founders?",
-          "answer": "We partner with businesses and entrepreneurs who have an idea, an operational bottleneck, or a digital experience that needs improvement. Through our 6-step process—from Discovery and Architecture to Clean Implementation and Launch—we build practical, high-performance solutions aligned with your business goals.",
-          "category": "Client & Work"
+          "id": "seo-services-offered",
+          "question": "What SEO services do you offer?",
+          "answer": "Our SEO & Digital Growth service can focus on technical SEO, on-page optimization, website structure, metadata, content optimization, and search visibility improvements based on your website's needs.",
+          "category": "Services"
         },
         {
-          "id": "about-join-or-collaborate",
-          "question": "Can developers and designers join or collaborate with the community?",
-          "answer": "Yes! We welcome curious builders, developers, and creative thinkers who want to move beyond tutorials. KodeToMates provides a collaborative space to experiment with modern frameworks, participate in peer code reviews, contribute to open projects, and build verifiable proof of work.",
-          "category": "Community"
+          "id": "seo-how-long",
+          "question": "How long does SEO take to show results?",
+          "answer": "SEO takes time. Results depend on competition, website condition, keywords, content quality, and other factors. Meaningful improvements may take months, and we don't promise overnight rankings.",
+          "category": "Timeline"
         },
         {
-          "id": "about-tech-practices",
-          "question": "What technologies and engineering practices do you follow?",
-          "answer": "We build with modern, production-tested stacks including Next.js, React, TypeScript, Tailwind CSS, PostgreSQL, edge runtimes, WebGL, and AI agent workflows. We emphasize clean system design, sub-second edge latency, WCAG AA accessibility, and maintainable, well-documented codebases.",
-          "category": "Engineering"
+          "id": "seo-guarantee-first-position",
+          "question": "Can you guarantee the first position on Google?",
+          "answer": "No honest SEO provider can guarantee a specific Google ranking. We focus on improving your website's SEO foundations, quality, visibility, and long-term organic growth.",
+          "category": "Rankings"
         },
         {
-          "id": "about-progress-communication",
-          "question": "How is progress communicated throughout a project?",
-          "answer": "We believe good collaboration starts with openness and clear expectations. We develop in manageable milestones, share regular working progress demos, maintain living documentation, and ensure you understand exactly how the solution is taking shape at every stage.",
-          "category": "Client & Work"
+          "id": "seo-useful-for-new-website",
+          "question": "Is SEO useful for a new website?",
+          "answer": "Yes. Starting with a good technical structure, relevant content, clear metadata, and search-friendly pages can give a new website a stronger SEO foundation.",
+          "category": "New Websites"
         },
         {
-          "id": "about-start-collaboration",
-          "question": "How can someone get in touch or start a collaboration?",
-          "answer": "You can reach out directly via our Contact page or connect through our community channels. Whether you have a project ready to build, want to explore a problem, or are interested in collaborating with our team, we're always excited to discuss a practical way forward.",
-          "category": "Community"
+          "id": "seo-existing-websites",
+          "question": "Do you offer SEO for existing websites?",
+          "answer": "Yes. We can review an existing website, identify opportunities and issues, and recommend improvements to help it become more search-friendly.",
+          "category": "Existing Sites"
         }
       ]
     },
     "digital-invitation": {
       "eyebrow": "FREQUENTLY ASKED QUESTIONS",
       "headline": "Got questions?\n<span style=\"color: #E4521B\">Everything you need to know.</span>",
-      "intro": "Find clear answers regarding custom invitations, WhatsApp sharing, live RSVP tracking, and turn-around times.",
+      "intro": "Clear answers on digital invitations, supported occasions, custom designs, WhatsApp sharing, maps and event details, and mobile viewing.",
       "categories": [
-        "All",
-        "General",
+        "Overview",
+        "Occasions",
         "Customization",
-        "Sharing & RSVPs"
+        "Sharing",
+        "Features",
+        "Mobile"
       ],
       "ticker": [
-        "Instant WhatsApp Delivery",
-        "Real-Time RSVP Tracking",
-        "1-Click Venue Navigation",
-        "Zero App Downloads Needed",
-        "Ready in 2–3 Business Days"
+        "EASY WHATSAPP SHARING",
+        "CUSTOM EVENT DESIGNS",
+        "MAPS & EVENT DETAILS",
+        "MOBILE-FRIENDLY VIEWING",
+        "WEDDINGS & CELEBRATIONS"
       ],
       "items": [
         {
-          "id": "invitation-what-is",
-          "question": "What is a digital invitation?",
-          "answer": "A digital invitation is an online invitation that you can customize and share with guests through WhatsApp, email, or a link. It opens directly in any web browser without requiring your guests to install any apps.",
-          "category": "General"
+          "id": "invitation-what-are",
+          "question": "What are digital invitations?",
+          "answer": "Digital invitations are online invitations that you can share with guests through WhatsApp, social media, or other digital platforms instead of printing physical cards.",
+          "category": "Overview"
         },
         {
-          "id": "invitation-can-customize",
-          "question": "Can I customize my invitation?",
-          "answer": "Yes! You can personalize your invitation with names, event details, photos, custom color palettes, background acoustic music, and heartfelt messages. Two free design revisions are included with every project.",
+          "id": "invitation-events",
+          "question": "What events can you create digital invitations for?",
+          "answer": "We can create invitations for birthdays, weddings, engagements, receptions, baby showers, celebrations, and other special occasions.",
+          "category": "Occasions"
+        },
+        {
+          "id": "invitation-customize",
+          "question": "Can I customize my digital invitation?",
+          "answer": "Yes. The design can be customized around your event, preferred colors, names, date, venue, content, and overall style.",
           "category": "Customization"
         },
         {
-          "id": "invitation-types",
-          "question": "What types of invitations can I create?",
-          "answer": "You can create invitations for weddings, engagements, receptions, birthdays, housewarmings (Griha Pravesham), baby showers, seemantham, naming ceremonies, and other special family milestones.",
-          "category": "General"
+          "id": "invitation-share-whatsapp",
+          "question": "Can I share my invitation on WhatsApp?",
+          "answer": "Yes. Digital invitations are designed to be easy to share through messaging apps and other digital platforms.",
+          "category": "Sharing"
         },
         {
-          "id": "invitation-share-with-guests",
-          "question": "How can I share my invitation with guests?",
-          "answer": "You can share your digital invitation using WhatsApp, email, SMS, QR code, or any shareable link. When shared on WhatsApp, it displays a rich personalized thumbnail card preview.",
-          "category": "Sharing & RSVPs"
+          "id": "invitation-maps-details",
+          "question": "Can digital invitations include maps and event details?",
+          "answer": "Depending on the invitation format, we can include event details such as date, time, venue, location links, and other useful information.",
+          "category": "Features"
         },
         {
-          "id": "invitation-include-details",
-          "question": "Can I include event details in my invitation?",
-          "answer": "Yes! You can add multi-day ceremony timelines, auspicious muhurtham dates, feast timings, dress codes, bride & groom stories, and 1-click Google Maps / Uber venue directions.",
-          "category": "Customization"
-        },
-        {
-          "id": "invitation-track-rsvps",
-          "question": "Can I track guest responses (RSVPs)?",
-          "answer": "Yes! If RSVP functionality is selected, guests confirm their attendance, meal preferences, and guest headcount in seconds. Responses instantly sync to your personal live dashboard and WhatsApp.",
-          "category": "Sharing & RSVPs"
-        },
-        {
-          "id": "invitation-need-app",
-          "question": "Do my guests need to install an app?",
-          "answer": "No. Guests can view your shared invitation directly in their web browser (Safari, Chrome, WhatsApp in-app browser) on mobile, tablet, and desktop without installing anything.",
-          "category": "Sharing & RSVPs"
-        },
-        {
-          "id": "invitation-update-after-sharing",
-          "question": "Can I update my invitation after sharing it?",
-          "answer": "Yes! Because it is a live web invitation, changes to ceremony timings, live stream links, or venue updates can be made instantly in the cloud without needing to re-send new cards or links to guests.",
-          "category": "Customization"
-        },
-        {
-          "id": "invitation-pricing",
-          "question": "Are digital invitations free?",
-          "answer": "Pricing depends on the invitation design and the features you choose (such as custom domains, music playlists, live RSVP dashboards, and multi-day ceremony hubs). We offer transparent, affordable packages with no hidden fees.",
-          "category": "General"
-        },
-        {
-          "id": "invitation-get-started",
-          "question": "How do I get started with a digital invitation?",
-          "answer": "Browse our invitation designs, choose your favorite celebration theme, tell us your event details and vision on WhatsApp, and we will deliver a custom draft for your approval within 2–3 business days.",
-          "category": "General"
+          "id": "invitation-mobile-friendly",
+          "question": "Are digital invitations mobile-friendly?",
+          "answer": "Yes. We aim to make invitations easy to view and use on mobile devices, where most guests will open them.",
+          "category": "Mobile"
         }
       ]
     }

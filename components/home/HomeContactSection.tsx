@@ -26,6 +26,7 @@ import {
 } from '@/types/contact'
 import { validateContactForm } from '@/lib/validations/contact'
 import { submitContactRequest } from '@/lib/api/contact'
+import { TurnstileWidget, useTurnstileField } from '@/components/common/TurnstileWidget'
 
 export function HomeContactSection() {
   const [formData, setFormData] = useState<ContactFormData>(initialContactFormData)
@@ -34,6 +35,17 @@ export function HomeContactSection() {
   const [serverSuccessMessage, setServerSuccessMessage] = useState('')
   const [copied, setCopied] = useState(false)
   const shouldReduceMotion = useReducedMotion()
+  const {
+    widgetRef: turnstileRef,
+    token: turnstileToken,
+    handleTokenChange: handleTurnstileTokenChange,
+    reset: resetTurnstile,
+  } = useTurnstileField(() => {
+    if (status === 'error') {
+      setStatus('idle')
+      setErrorMessage('')
+    }
+  })
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText('hello@kodetomates.com')
@@ -63,6 +75,12 @@ export function HomeContactSection() {
       return
     }
 
+    if (!turnstileToken) {
+      setStatus('error')
+      setErrorMessage('Please complete the "Verify you are human" check before submitting.')
+      return
+    }
+
     setStatus('submitting')
     setErrorMessage('')
 
@@ -74,6 +92,8 @@ export function HomeContactSection() {
       message: formData.message.trim() || formData.subject.trim(),
       leadSource: 'KodeToMates Home Page (/)',
       tenantName: 'Kodetomates Website',
+      turnstileToken,
+      turnstileAction: 'home-contact',
     }
 
     if (formData.phone.trim()) {
@@ -95,6 +115,8 @@ export function HomeContactSection() {
           : 'Failed to submit contact request. Please try again later.'
       setStatus('error')
       setErrorMessage(message)
+    } finally {
+      resetTurnstile()
     }
   }
 
@@ -103,6 +125,7 @@ export function HomeContactSection() {
     setStatus('idle')
     setErrorMessage('')
     setServerSuccessMessage('')
+    resetTurnstile()
   }
 
   return (
@@ -453,11 +476,24 @@ export function HomeContactSection() {
                         />
                       </div>
 
+                      {/* Cloudflare Turnstile Bot Verification */}
+                      <TurnstileWidget
+                        ref={turnstileRef}
+                        action="home-contact"
+                        theme="dark"
+                        onTokenChange={handleTurnstileTokenChange}
+                        onError={() => {
+                          setStatus('error')
+                          setErrorMessage('Human verification widget failed to load. Please refresh and try again.')
+                        }}
+                        className="pt-1"
+                      />
+
                       {/* Row 5: Submit Action (Coral Accent Button + Arrow Circle) */}
                       <div className="flex items-center gap-2.5 pt-2">
                         <button
                           type="submit"
-                          disabled={status === 'submitting'}
+                          disabled={status === 'submitting' || !turnstileToken}
                           className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full font-sans font-semibold text-sm sm:text-[15px] bg-[#E4521B] hover:bg-[#CC420F] text-white shadow-[0_8px_24px_rgba(228,82,27,0.38)] transition-all duration-200 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                         >
                           {status === 'submitting' ? (
@@ -472,7 +508,7 @@ export function HomeContactSection() {
 
                         <button
                           type="submit"
-                          disabled={status === 'submitting'}
+                          disabled={status === 'submitting' || !turnstileToken}
                           aria-label="Submit Contact Request"
                           className="w-12 h-12 rounded-full flex items-center justify-center bg-[#E4521B] hover:bg-[#CC420F] text-white shadow-[0_8px_24px_rgba(228,82,27,0.38)] transition-all duration-200 cursor-pointer group shrink-0 disabled:opacity-60 disabled:cursor-not-allowed"
                         >

@@ -26,15 +26,12 @@ export function getApiBaseUrl(): string {
 }
 
 /**
- * Submits the contact request payload to POST /api/v1/contact.
- * Throws a descriptive Error if the network fails or backend returns an error response.
+ * Posts JSON to an internal Next.js API route and throws a descriptive Error on failure.
  */
-export async function submitContactRequest(
-  payload: ContactRequestPayload
-): Promise<ContactSuccessResponse> {
-  const baseUrl = getApiBaseUrl()
-  const endpoint = `${baseUrl}/contact`
-
+export async function postInternalApiJson<TResponse>(
+  endpoint: string,
+  payload: unknown
+): Promise<TResponse | null> {
   let response: Response
   try {
     response = await fetch(endpoint, {
@@ -48,14 +45,13 @@ export async function submitContactRequest(
   } catch (networkError) {
     const errorDetails = networkError instanceof Error ? networkError.message : 'Network error'
     throw new Error(
-      `Unable to connect to the backend server (${errorDetails}). Please ensure the backend is running and reachable, or try again later.`
+      `Unable to reach the server (${errorDetails}). Please check your connection and try again.`
     )
   }
 
   const responseData = await response.json().catch(() => null)
 
   if (!response.ok) {
-    // Extract any descriptive message returned by the server
     const serverMessage =
       responseData?.message ||
       responseData?.error ||
@@ -63,10 +59,21 @@ export async function submitContactRequest(
     throw new Error(serverMessage)
   }
 
-  // Verify that the response includes a confirmation message
+  return responseData as TResponse | null
+}
+
+/**
+ * Submits the contact request payload to POST /api/contact (Turnstile-verified proxy).
+ * Throws a descriptive Error if verification fails, network fails, or backend returns an error.
+ */
+export async function submitContactRequest(
+  payload: ContactRequestPayload
+): Promise<ContactSuccessResponse> {
+  const responseData = await postInternalApiJson<ContactSuccessResponse>('/api/contact', payload)
+
   if (!responseData || typeof responseData.message !== 'string') {
     return { message: 'Contact request submitted successfully' }
   }
 
-  return responseData as ContactSuccessResponse
+  return responseData
 }

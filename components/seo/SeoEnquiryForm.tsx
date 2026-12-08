@@ -17,6 +17,7 @@ import {
   Lock,
 } from 'lucide-react'
 import { submitSeoAuditRequest } from '@/lib/api/seoAudit'
+import { TurnstileWidget, useTurnstileField } from '@/components/common/TurnstileWidget'
 
 interface SeoFormData {
   fullName: string
@@ -63,6 +64,17 @@ export function SeoEnquiryForm() {
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
   const [errorMessage, setErrorMessage] = useState('')
   const [serverMessage, setServerMessage] = useState('')
+  const {
+    widgetRef: turnstileRef,
+    token: turnstileToken,
+    handleTokenChange: handleTurnstileTokenChange,
+    reset: resetTurnstile,
+  } = useTurnstileField(() => {
+    if (status === 'error') {
+      setStatus('idle')
+      setErrorMessage('')
+    }
+  })
 
   // Handle focus tracking for continuous floating pause
   const handleFocus = () => {
@@ -70,8 +82,12 @@ export function SeoEnquiryForm() {
   }
 
   const handleBlur = (e: React.FocusEvent) => {
-    // If focus moved outside the entire form card, resume floating
-    if (!formCardRef.current?.contains(e.relatedTarget as Node)) {
+    const activeEl = document.activeElement
+    // Keep paused while interacting inside the Turnstile iframe or form card
+    if (
+      !formCardRef.current?.contains(e.relatedTarget as Node) &&
+      !(activeEl instanceof HTMLIFrameElement && formCardRef.current?.contains(activeEl))
+    ) {
       setIsInteracting(false)
     }
   }
@@ -106,6 +122,12 @@ export function SeoEnquiryForm() {
       return
     }
 
+    if (!turnstileToken) {
+      setStatus('error')
+      setErrorMessage('Please complete the "Verify you are human" check before submitting.')
+      return
+    }
+
     setStatus('submitting')
     setErrorMessage('')
 
@@ -117,6 +139,8 @@ export function SeoEnquiryForm() {
         primaryGoal: formData.primaryGoal,
         monthlyTraffic: formData.monthlyTraffic,
         notes: formData.notes.trim() || undefined,
+        turnstileToken,
+        turnstileAction: 'seo-audit',
       })
       setServerMessage(response.message || 'Audit request registered successfully.')
       setStatus('success')
@@ -125,6 +149,8 @@ export function SeoEnquiryForm() {
       setErrorMessage(
         err instanceof Error ? err.message : 'Failed to submit audit request. Please try again.'
       )
+    } finally {
+      resetTurnstile()
     }
   }
 
@@ -133,6 +159,7 @@ export function SeoEnquiryForm() {
     setStatus('idle')
     setErrorMessage('')
     setIsInteracting(false)
+    resetTurnstile()
   }
 
   return (
@@ -462,12 +489,24 @@ export function SeoEnquiryForm() {
                   />
                 </div>
 
+                {/* Cloudflare Turnstile Bot Verification */}
+                <TurnstileWidget
+                  ref={turnstileRef}
+                  action="seo-audit"
+                  theme="dark"
+                  onTokenChange={handleTurnstileTokenChange}
+                  onError={() => {
+                    setStatus('error')
+                    setErrorMessage('Human verification widget failed to load. Please refresh and try again.')
+                  }}
+                />
+
                 {/* Submit Action */}
                 <div className="pt-2">
                   <button
                     type="submit"
-                    disabled={status === 'submitting'}
-                    className="w-full group inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full bg-gradient-to-r from-[#E4521B] via-[#FF632B] to-[#E4521B] bg-[length:200%_100%] hover:bg-[position:100%_0] text-white font-sans font-semibold text-xs sm:text-sm tracking-wide transition-all duration-300 shadow-[0_8px_24px_rgba(228,82,27,0.38)] hover:shadow-[0_12px_32px_rgba(228,82,27,0.52)] hover:scale-[1.01] active:scale-[0.99] disabled:opacity-60 cursor-pointer"
+                    disabled={status === 'submitting' || !turnstileToken}
+                    className="w-full group inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full bg-gradient-to-r from-[#E4521B] via-[#FF632B] to-[#E4521B] bg-[length:200%_100%] hover:bg-[position:100%_0] text-white font-sans font-semibold text-xs sm:text-sm tracking-wide transition-all duration-300 shadow-[0_8px_24px_rgba(228,82,27,0.38)] hover:shadow-[0_12px_32px_rgba(228,82,27,0.52)] hover:scale-[1.01] active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
                   >
                     {status === 'submitting' ? (
                       <>

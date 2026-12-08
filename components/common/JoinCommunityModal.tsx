@@ -12,6 +12,7 @@ import {
   initialContactFormData,
 } from '@/types/contact'
 import { validateContactForm } from '@/lib/validations/contact'
+import { TurnstileWidget, useTurnstileField } from '@/components/common/TurnstileWidget'
 
 export interface JoinCommunityModalProps {
   isOpen: boolean
@@ -28,6 +29,17 @@ export function JoinCommunityModal({ isOpen, onClose }: JoinCommunityModalProps)
   const [formData, setFormData] = useState<ContactFormData>(initialContactFormData)
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
   const [errorMessage, setErrorMessage] = useState('')
+  const {
+    widgetRef: turnstileRef,
+    token: turnstileToken,
+    handleTokenChange: handleTurnstileTokenChange,
+    reset: resetTurnstile,
+  } = useTurnstileField(() => {
+    if (status === 'error') {
+      setStatus('idle')
+      setErrorMessage('')
+    }
+  })
 
   const handleClose = useCallback(() => {
     onClose()
@@ -35,8 +47,9 @@ export function JoinCommunityModal({ isOpen, onClose }: JoinCommunityModalProps)
       setFormData(initialContactFormData)
       setStatus('idle')
       setErrorMessage('')
+      resetTurnstile()
     }, 200)
-  }, [onClose])
+  }, [onClose, resetTurnstile])
 
   // Lock body scroll and handle Escape key
   useEffect(() => {
@@ -79,6 +92,12 @@ export function JoinCommunityModal({ isOpen, onClose }: JoinCommunityModalProps)
       return
     }
 
+    if (!turnstileToken) {
+      setStatus('error')
+      setErrorMessage('Please complete the "Verify you are human" check before submitting.')
+      return
+    }
+
     setStatus('submitting')
     setErrorMessage('')
 
@@ -92,6 +111,8 @@ export function JoinCommunityModal({ isOpen, onClose }: JoinCommunityModalProps)
         message: formData.message.trim() || formData.subject.trim(),
         leadSource: 'KodeToMates Website (Navbar Modal)',
         tenantName: 'Kodetomates Website',
+        turnstileToken,
+        turnstileAction: 'enquiry-modal',
       }
 
       await submitContactRequest(payload)
@@ -103,6 +124,8 @@ export function JoinCommunityModal({ isOpen, onClose }: JoinCommunityModalProps)
           ? err.message
           : 'Failed to submit enquiry. Please try again later.'
       setErrorMessage(msg)
+    } finally {
+      resetTurnstile()
     }
   }
 
@@ -334,11 +357,23 @@ export function JoinCommunityModal({ isOpen, onClose }: JoinCommunityModalProps)
                   />
                 </div>
 
+                {/* Cloudflare Turnstile Bot Verification */}
+                <TurnstileWidget
+                  ref={turnstileRef}
+                  action="enquiry-modal"
+                  theme="dark"
+                  onTokenChange={handleTurnstileTokenChange}
+                  onError={() => {
+                    setStatus('error')
+                    setErrorMessage('Human verification widget failed to load. Please refresh and try again.')
+                  }}
+                />
+
                 {/* Submit Button */}
                 <div className="pt-2">
                   <button
                     type="submit"
-                    disabled={status === 'submitting'}
+                    disabled={status === 'submitting' || !turnstileToken}
                     className="w-full btn-pill-coral py-3 rounded-full font-sans font-semibold text-sm tracking-wide transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed shadow-[0_4px_20px_rgba(228,82,27,0.4)] border-0"
                   >
                     {status === 'submitting' ? (
