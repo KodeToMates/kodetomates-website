@@ -353,7 +353,7 @@ function parseFaqLine(rawLine: string): ParsedLine {
   return { rawText, segments }
 }
 
-function Headline({ text, id, slit }: { text: string; id: string; slit: boolean }) {
+const Headline = React.memo(function Headline({ text, id, slit }: { text: string; id: string; slit: boolean }) {
   let n = 0
   const lines = text.split("\n")
   const parsedLines = lines.map(parseFaqLine)
@@ -409,7 +409,7 @@ function Headline({ text, id, slit }: { text: string; id: string; slit: boolean 
       ))}
     </h2>
   )
-}
+})
 
 export default function SlitTypeFaq({
   items = [],
@@ -474,7 +474,6 @@ export default function SlitTypeFaq({
     if (!controlledRef.current) setOpenState(next)
     onChangeRef.current?.(next)
   }, [])
-  const [closing, setClosing] = React.useState([] as string[])
   const [query, setQuery] = React.useState("")
   const [category, setCategory] = React.useState(null as string | null)
   const [copied, setCopied] = React.useState(null as string | null)
@@ -528,38 +527,6 @@ export default function SlitTypeFaq({
     const t = timers.current
     return () => Object.values(t).forEach((h) => window.clearTimeout(h))
   }, [])
-
-  const beginClose = React.useCallback(
-    (closeIds: string[]) => {
-      if (!closeIds.length) return
-      if (reduced()) return
-      setClosing((cur) => [...cur.filter((c) => !closeIds.includes(c)), ...closeIds])
-      for (const id of closeIds) {
-        window.clearTimeout(timers.current[id])
-        timers.current[id] = window.setTimeout(() => {
-          setClosing((cur) => cur.filter((c) => c !== id))
-        }, 300)
-      }
-    },
-    [reduced],
-  )
-
-  // Whatever changes the open set (a click, a #hash, a controlled prop), a question that
-  // closes wipes its ink out to the right before it is put away. Layout effect: the
-  // closing state lands before paint, so the ink never blinks.
-  const prevOpen = React.useRef(open)
-  const openKey = open.join("|")
-  useIsoLayoutEffect(() => {
-    const prev = prevOpen.current
-    const now = openRef.current
-    prevOpen.current = now
-    const added = now.filter((id) => !prev.includes(id))
-    if (added.length) {
-      for (const id of added) window.clearTimeout(timers.current[id])
-      setClosing((cur) => cur.filter((c) => !added.includes(c)))
-    }
-    beginClose(prev.filter((id) => !now.includes(id)))
-  }, [openKey, beginClose])
 
   const toggle = (id: string) => {
     const isOpen = open.includes(id)
@@ -757,7 +724,7 @@ export default function SlitTypeFaq({
           <ul className="stf-list" aria-label={plainHeadline ? undefined : "Questions"}>
             {visible.map(({ it, i, id }, pos) => {
               const isOpen = open.includes(id)
-              const state = isOpen ? "open" : closing.includes(id) ? "closing" : "closed"
+              const state = isOpen ? "open" : "closed"
               const btnId = uid + "-b-" + i
               const panelId = uid + "-p-" + i
               const excerpt = query.trim() && !isOpen ? snippet(answers[i], query) : ""

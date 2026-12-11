@@ -1,11 +1,11 @@
 'use client'
 
-import React from 'react'
+import React, { useMemo } from 'react'
 import { FAQSection as CommonFAQSection } from '@/components/common/faq'
 import { getPageFaq } from '@/data/faq'
 
 export function FAQSection() {
-  const homeFaq = getPageFaq('home')
+  const homeFaq = useMemo(() => getPageFaq('home'), [])
 
   return (
     <CommonFAQSection

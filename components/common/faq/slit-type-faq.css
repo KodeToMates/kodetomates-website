@@ -1,9 +1,9 @@
 .stf {
-  --stf-flood-in: 320ms;
-  --stf-flood-out: 280ms;
+  --stf-flood-in: 360ms;
+  --stf-flood-out: 300ms;
   --stf-rule: 1px;
-  --stf-ease-flood: cubic-bezier(0.22, 1, 0.36, 1);
-  --stf-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --stf-ease-flood: cubic-bezier(0.16, 1, 0.3, 1);
+  --stf-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --stf-gutter: clamp(16px, 4cqi, 48px);
   --p: var(--stf-paper-l);
   --k: var(--stf-ink-l);
@@ -201,7 +201,7 @@
 .stf-chip:focus-visible { outline: 2px solid #E4521B; outline-offset: 2px; }
 
 .stf-list { margin: 0; padding: 0; list-style: none; border-bottom: var(--stf-rule) solid #E8E2D8; }
-.stf-item { position: relative; border-top: var(--stf-rule) solid #E8E2D8; }
+.stf-item { position: relative; border-top: var(--stf-rule) solid #E8E2D8; contain: layout style; overflow-anchor: none; }
 .stf-fill {
   position: absolute;
   top: calc(var(--stf-rule) * -1);
@@ -211,15 +211,12 @@
   background: var(--k);
   opacity: 0;
   pointer-events: none;
+  will-change: opacity;
   transition: opacity var(--stf-flood-out) var(--stf-ease-flood);
 }
 .stf-item[data-state="open"] .stf-fill {
   opacity: 1;
   transition: opacity var(--stf-flood-in) var(--stf-ease-flood);
-}
-.stf-item[data-state="closing"] .stf-fill {
-  opacity: 0;
-  transition: opacity var(--stf-flood-out) var(--stf-ease-flood);
 }
 
 .stf-h { margin: 0; font: inherit; }
@@ -264,7 +261,6 @@
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.025em;
-  text-wrap: balance;
   color: #111827;
 }
 .stf-btn:active .stf-plus { scale: 0.88; }
@@ -279,15 +275,12 @@
   color: var(--o);
   opacity: 0;
   pointer-events: none;
+  will-change: opacity;
   transition: opacity var(--stf-flood-out) var(--stf-ease-flood);
 }
 .stf-item[data-state="open"] .stf-row--inv {
   opacity: 1;
   transition: opacity var(--stf-flood-in) var(--stf-ease-flood);
-}
-.stf-item[data-state="closing"] .stf-row--inv {
-  opacity: 0;
-  transition: opacity var(--stf-flood-out) var(--stf-ease-flood);
 }
 .stf-row--inv .stf-mark { background: var(--o); color: var(--k); }
 
@@ -317,11 +310,11 @@
   overflow: visible;
   width: clamp(20px, 2cqi, 26px);
   height: clamp(20px, 2cqi, 26px);
-  transition: transform 300ms var(--stf-ease-out), scale 140ms ease, color 220ms ease;
+  will-change: transform;
+  transition: transform 340ms var(--stf-ease-out), scale 140ms ease, color 220ms ease;
   color: #111827;
 }
 .stf-item[data-state="open"] .stf-plus { transform: rotate(135deg); color: var(--o); }
-.stf-item[data-state="closing"] .stf-plus { transform: rotate(0deg); color: #111827; }
 @media (hover: hover) and (pointer: fine) {
   .stf-btn:hover .stf-label { transform: translateX(0.3em); }
   .stf-item[data-state="closed"] .stf-btn:hover .stf-cell::before {
@@ -336,18 +329,22 @@
   position: relative;
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 280ms var(--stf-ease-out);
+  transition: grid-template-rows 340ms var(--stf-ease-out);
 }
 .stf-item[data-state="open"] .stf-panel {
   grid-template-rows: 1fr;
-  transition: grid-template-rows 320ms var(--stf-ease-out);
+  transition: grid-template-rows 380ms var(--stf-ease-out);
 }
-.stf-item[data-state="closing"] .stf-panel {
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 280ms var(--stf-ease-out);
+.stf-panel-in {
+  overflow: hidden;
+  min-height: 0;
+  visibility: hidden;
+  transition: visibility 0s linear 340ms;
 }
-.stf-panel-in { overflow: hidden; min-height: 0; }
-.stf-item[data-state="closed"] .stf-panel-in { visibility: hidden; }
+.stf-item[data-state="open"] .stf-panel-in {
+  visibility: visible;
+  transition: visibility 0s linear 0s;
+}
 .stf-answer {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -355,18 +352,14 @@
   padding: 0 0 clamp(24px, 2.8cqi, 36px);
   color: var(--o);
   opacity: 0;
-  transform: translateY(-4px);
+  transform: translateY(-6px);
+  will-change: opacity, transform;
   transition: opacity 200ms ease, transform 200ms ease;
 }
 .stf-item[data-state="open"] .stf-answer {
   opacity: 1;
   transform: translateY(0);
-  transition: opacity 300ms var(--stf-ease-out) 30ms, transform 300ms var(--stf-ease-out) 30ms;
-}
-.stf-item[data-state="closing"] .stf-answer {
-  opacity: 0;
-  transform: translateY(-4px);
-  transition: opacity 160ms ease, transform 160ms ease;
+  transition: opacity 320ms var(--stf-ease-out) 60ms, transform 320ms var(--stf-ease-out) 60ms;
 }
 .stf-text {
   max-width: 60ch;
@@ -376,7 +369,7 @@
   font-weight: 400;
   letter-spacing: -0.005em;
 }
-.stf-text p { margin: 0 0 0.8em; text-wrap: pretty; }
+.stf-text p { margin: 0 0 0.8em; }
 .stf-text p:last-child { margin-bottom: 0; }
 .stf-text a { color: inherit; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
 .stf-text .stf-mark { background: var(--o); color: var(--k); }
