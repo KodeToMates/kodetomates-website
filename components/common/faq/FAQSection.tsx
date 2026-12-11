@@ -104,7 +104,7 @@ export function FAQSection({
             href: contact.href ?? '/contact',
           }}
           copyLinks={true}
-          syncHash={true}
+          syncHash={false}
           defaultOpen={defaultOpen}
         />
       </motion.div>
