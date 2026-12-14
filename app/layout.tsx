@@ -47,7 +47,6 @@ const spaceGrotesk = Space_Grotesk({
 })
 const caveat = Caveat({
   subsets: ['latin'],
-  weight: ['600', '700'],
   variable: '--font-caveat',
 })
 
