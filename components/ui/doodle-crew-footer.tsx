@@ -290,6 +290,7 @@ export const KODETOMATES_COLUMNS: FooterColumn[] = [
       { label: "Engineering Blog", href: "/blog" },
       { label: "FAQ", href: "/faq" },
       { label: "Contact", href: "/contact" },
+      { label: "Admin Portal", href: "https://admin.kodetomates.in/" },
     ],
   },
   {
