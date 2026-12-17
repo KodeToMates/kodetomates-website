@@ -22,10 +22,10 @@ export function HeroGlitch({
   return (
     <div className={`relative w-full h-full overflow-hidden ${className}`}>
       <style>{`
-        /* Smooth Character Breathing Float */
+        /* Smooth Character Breathing Float (1:1 scale to preserve native sharpness) */
         @keyframes hero-character-float {
-          0%, 100% { transform: translate3d(0, 0px, 0) scale(1.02); }
-          50% { transform: translate3d(0, -8px, 0) scale(1.038); }
+          0%, 100% { transform: translate3d(0, 0px, 0); }
+          50% { transform: translate3d(0, -6px, 0); }
         }
 
         /* Pulsing Coral Holographic Backlight */
@@ -41,7 +41,6 @@ export function HeroGlitch({
         style={{
           transform: 'translate3d(var(--hero-px, 0px), var(--hero-py, 0px), 0)',
           transition: 'transform 0.28s cubic-bezier(0.16, 1, 0.3, 1)',
-          willChange: 'transform',
         }}
       >
         <div
@@ -50,40 +49,27 @@ export function HeroGlitch({
             animation: shouldReduceMotion
               ? 'none'
               : 'hero-character-float 7s ease-in-out infinite',
-            willChange: 'transform',
           }}
         >
           <AnimatePresence initial={false} mode="sync">
             <motion.div
               key={imageSrc}
-              initial={
-                shouldReduceMotion
-                  ? { opacity: 0 }
-                  : { scale: 1.08, opacity: 0 }
-              }
+              initial={{ opacity: 0 }}
               animate={{
-                scale: 1.02,
                 opacity: 1,
                 transition: {
-                  scale: {
-                    duration: 6,
-                    ease: [0.16, 1, 0.3, 1],
-                  },
-                  opacity: {
-                    duration: 1.2,
-                    ease: 'easeInOut',
-                  },
+                  duration: 1.0,
+                  ease: 'easeInOut',
                 },
               }}
               exit={{
                 opacity: 0,
                 transition: {
-                  duration: 1.2,
+                  duration: 1.0,
                   ease: 'easeInOut',
                 },
               }}
               className="absolute inset-0 w-full h-full"
-              style={{ willChange: 'transform, opacity' }}
             >
               <Image
                 src={imageSrc}
@@ -91,8 +77,9 @@ export function HeroGlitch({
                 fill
                 priority
                 fetchPriority="high"
-                sizes="100vw"
-                className={`object-cover ${objectPosition} filter brightness-[0.94] contrast-[1.06]`}
+                unoptimized
+                sizes="(max-width: 768px) 1600px, 100vw"
+                className={`object-cover ${objectPosition}`}
               />
             </motion.div>
           </AnimatePresence>

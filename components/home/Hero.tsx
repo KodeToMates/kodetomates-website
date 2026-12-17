@@ -92,8 +92,8 @@ export function Hero() {
           objectPosition={HEADINGS[currentIndex].objectPosition}
         />
 
-        {/* Balanced contrast overlays: deep dark backing on the text side, fading smoothly to keep right-side characters vibrant */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0C0B0A]/90 via-[#0C0B0A]/55 to-transparent z-10 w-full sm:w-[75%] lg:w-[58%]" />
+        {/* Balanced contrast overlays: bottom vignette on mobile, left-to-right on desktop */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0C0B0A]/85 via-[#0C0B0A]/35 to-transparent sm:bg-gradient-to-r sm:from-[#0C0B0A]/85 sm:via-[#0C0B0A]/45 sm:to-transparent z-10 w-full sm:w-[70%] lg:w-[55%]" />
 
         {/* Bottom vignette ensuring tags and action buttons are crisp and legible */}
         <div className="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-[#0C0B0A]/70 via-[#0C0B0A]/35 to-transparent z-10" />
