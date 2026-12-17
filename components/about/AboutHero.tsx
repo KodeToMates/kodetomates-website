@@ -21,9 +21,9 @@ const HEADINGS: HeadingItem[] = [
       'Builders Shaping',
       'Better Technology',
     ],
-    imageSrc: '/Image-v1/Home_page/team.jpg',
-    imageAlt: 'KodeToMates Community of Builders',
-    objectPosition: 'object-[center_35%]',
+    imageSrc: '/image-v2/about/about-hero-1.jpg',
+    imageAlt: 'KodeToMates Characters Working on Laptop Building Innovative Products',
+    objectPosition: 'object-[75%_center] sm:object-right',
   },
   {
     lines: [
@@ -31,9 +31,9 @@ const HEADINGS: HeadingItem[] = [
       'Build Real Products',
       'Grow as a Team',
     ],
-    imageSrc: '/Image-v1/about-us.jpg',
-    imageAlt: 'Learn Together and Build as a Team',
-    objectPosition: 'object-[center_35%]',
+    imageSrc: '/image-v2/about/about-hero-2.jpg',
+    imageAlt: 'KodeToMates Characters Interacting with AI and Futuristic Screens',
+    objectPosition: 'object-[75%_center] sm:object-right',
   },
   {
     lines: [
@@ -41,9 +41,9 @@ const HEADINGS: HeadingItem[] = [
       'for Modern Craft &',
       'Enduring Quality',
     ],
-    imageSrc: '/Image-v1/Home_page/build-real-products.jpg',
-    imageAlt: 'Engineering Craft and Quality Software',
-    objectPosition: 'object-[center_30%]',
+    imageSrc: '/image-v2/about/about-hero-3.jpg',
+    imageAlt: 'KodeToMates Characters Celebrating a Launch Overlooking a Digital World',
+    objectPosition: 'object-[75%_center] sm:object-right',
   },
 ]
 
@@ -71,8 +71,8 @@ export function AboutHero() {
           objectPosition={HEADINGS[currentIndex].objectPosition}
         />
 
-        {/* Balanced contrast overlays: deep dark backing on the text side, fading smoothly */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0C0B0A]/85 via-[#0C0B0A]/60 via-[#0C0B0A]/25 to-transparent z-10 w-full sm:w-[82%] lg:w-[64%]" />
+        {/* Balanced contrast overlays: bottom vignette on mobile, left-to-right on desktop */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0C0B0A]/85 via-[#0C0B0A]/35 to-transparent sm:bg-gradient-to-r sm:from-[#0C0B0A]/85 sm:via-[#0C0B0A]/45 sm:to-transparent z-10 w-full sm:w-[70%] lg:w-[55%]" />
 
         {/* Bottom vignette ensuring tags and action buttons are crisp and legible */}
         <div className="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-[#0C0B0A]/70 via-[#0C0B0A]/35 to-transparent z-10" />

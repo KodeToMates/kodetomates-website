@@ -67,21 +67,22 @@ export function SeoHero() {
         {/* Full-width Photography Background */}
         <div className="absolute inset-0 w-full h-full">
           <Image
-            src="/Image-v1/seo_page/seo-hero-bg.jpg"
+            src="/image-v2/SEO/seo-hero.jpg"
             alt="SEO Strategy & Engineering"
             fill
             priority
             fetchPriority="high"
-            sizes="100vw"
-            className="object-cover object-[center_35%] lg:object-center filter brightness-[0.88] contrast-[1.04]"
+            unoptimized
+            sizes="(max-width: 768px) 1600px, 100vw"
+            className="object-cover object-[25%_center] lg:object-left"
           />
         </div>
 
         {/* Lighter, Reduced Full-Width Black Overlay */}
-        <div className="absolute inset-0 bg-[#0C0B0A]/50 z-10" />
+        <div className="absolute inset-0 bg-[#0C0B0A]/45 z-10" />
 
         {/* Soft text backing gradient on left */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0C0B0A]/35 via-transparent to-transparent z-10" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0C0B0A]/65 via-[#0C0B0A]/25 to-transparent z-10" />
 
         {/* Softened Top & Bottom Edge Vignettes */}
         <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#0C0B0A]/85 via-[#0C0B0A]/40 to-transparent z-10" />
