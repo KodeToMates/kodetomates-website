@@ -71,6 +71,7 @@ export function SeoHero() {
             alt="SEO Strategy & Engineering"
             fill
             priority
+            fetchPriority="high"
             sizes="100vw"
             className="object-cover object-[center_35%] lg:object-center filter brightness-[0.88] contrast-[1.04]"
           />

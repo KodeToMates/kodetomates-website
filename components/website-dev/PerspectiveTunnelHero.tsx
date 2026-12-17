@@ -301,6 +301,7 @@ export function PerspectiveTunnelHero({
             alt="Website Development Engineering Workspace"
             fill
             priority
+            fetchPriority="high"
             sizes="100vw"
             className="object-cover object-center filter brightness-[0.62] contrast-[1.15]"
           />
