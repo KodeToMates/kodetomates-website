@@ -204,6 +204,7 @@ export function DigitalInvitationHero() {
                   height={1400}
                   className="w-full h-auto object-contain drop-shadow-[0_24px_30px_rgba(0,0,0,0.16)] drop-shadow-[0_48px_60px_rgba(0,0,0,0.14)] drop-shadow-[0_16px_30px_rgba(228,82,27,0.16)] transform hover:scale-[1.015] transition-transform duration-500"
                   priority
+                  fetchPriority="high"
                 />
               </motion.div>
 

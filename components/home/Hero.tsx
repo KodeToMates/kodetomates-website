@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { HeroSparks } from './HeroSparks'
@@ -17,38 +17,55 @@ interface HeadingItem {
 const HEADINGS: HeadingItem[] = [
   {
     lines: [
-      'Next-Gen',
-      'Tech Community for',
-      'Growing Builders',
+      'Product Engineering',
+      <span key="s1" className="text-[#E4521B]">&amp; AI Solutions</span>,
+      <>Built to Scale<span className="text-[#E4521B]">.</span></>,
     ],
-    imageSrc: '/Image-v1/Home_page/home-hero-1.jpg',
-    imageAlt: 'KodeToMates Creative Tech Community',
-    objectPosition: 'object-[center_35%]',
+    imageSrc: '/image-v2/home/hero-character-1.jpg',
+    imageAlt: 'KodeToMates Male and Female Characters Collaborating on Product Engineering',
+    objectPosition: 'object-[75%_center] sm:object-right',
   },
   {
     lines: [
-      'Build Real-World',
-      'Projects. Shape',
-      'the Future',
+      <>Intelligent Software<span className="text-[#E4521B]">.</span></>,
+      <span key="s2" className="text-[#E4521B]">Autonomous Agents.</span>,
+      <>Shipped Fast<span className="text-[#E4521B]">.</span></>,
     ],
-    imageSrc: '/Image-v1/Home_page/home-hero-2.jpg',
-    imageAlt: 'Build Real-World Software Projects',
-    objectPosition: 'object-[center_30%]',
+    imageSrc: '/image-v2/home/hero-character-2.jpg',
+    imageAlt: 'KodeToMates Characters Orchestrating Autonomous AI Agents',
+    objectPosition: 'object-[75%_center] sm:object-right',
   },
   {
     lines: [
-      'Learn Together',
-      'Grow Together',
+      'Architecting',
+      <span key="s3" className="text-[#E4521B]">Digital Products</span>,
+      <>That Perform<span className="text-[#E4521B]">.</span></>,
     ],
-    imageSrc: '/Image-v1/Home_page/home-hero-3.jpg',
-    imageAlt: 'Learn and Grow Together as a Team',
-    objectPosition: 'object-[center_35%]',
+    imageSrc: '/image-v2/home/hero-character-3.jpg',
+    imageAlt: 'KodeToMates Characters Launching Cloud & SaaS Products',
+    objectPosition: 'object-[75%_center] sm:object-right',
   },
 ]
 
 export function Hero() {
   const shouldReduceMotion = useReducedMotion()
   const [currentIndex, setCurrentIndex] = useState(0)
+  const sectionRef = useRef<HTMLElement | null>(null)
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (shouldReduceMotion || !sectionRef.current) return
+    const rect = sectionRef.current.getBoundingClientRect()
+    const nx = (e.clientX - rect.left) / rect.width - 0.5
+    const ny = (e.clientY - rect.top) / rect.height - 0.5
+    sectionRef.current.style.setProperty('--hero-px', `${(-nx * 18).toFixed(1)}px`)
+    sectionRef.current.style.setProperty('--hero-py', `${(-ny * 12).toFixed(1)}px`)
+  }
+
+  const handleMouseLeave = () => {
+    if (!sectionRef.current) return
+    sectionRef.current.style.setProperty('--hero-px', '0px')
+    sectionRef.current.style.setProperty('--hero-py', '0px')
+  }
 
   // Auto-advance heading slowly and smoothly every 5.5 seconds
   useEffect(() => {
@@ -60,7 +77,12 @@ export function Hero() {
   }, [])
 
   return (
-    <section className="relative w-full min-h-screen lg:h-screen lg:min-h-[100vh] flex flex-col justify-between overflow-hidden bg-[#0C0B0A] selection:bg-[#E4521B]/30 selection:text-white pt-24 sm:pt-28 lg:pt-32 pb-8 sm:pb-12">
+    <section
+      ref={sectionRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className="relative w-full min-h-screen lg:h-screen lg:min-h-[100vh] flex flex-col justify-between overflow-hidden bg-[#0C0B0A] selection:bg-[#E4521B]/30 selection:text-white pt-24 sm:pt-28 lg:pt-32 pb-8 sm:pb-12"
+    >
       {/* --- 1. FULL-WIDTH BACKGROUND PHOTOGRAPHY & CINEMATIC ATMOSPHERE --- */}
       <div className="absolute inset-0 z-0 pointer-events-none select-none">
         {/* Main Cinematic Image: Synchronized with heading with smooth Framer Motion zoom-out */}
@@ -70,9 +92,8 @@ export function Hero() {
           objectPosition={HEADINGS[currentIndex].objectPosition}
         />
 
-        {/* Balanced contrast overlays: deep dark backing on the text side, fading smoothly to keep right side loft visible */}
-        {/* Left-to-right gradient ensuring white headline pops against wall posters and sweatshirt */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0C0B0A]/85 via-[#0C0B0A]/60 via-[#0C0B0A]/25 to-transparent z-10 w-full sm:w-[82%] lg:w-[64%]" />
+        {/* Balanced contrast overlays: deep dark backing on the text side, fading smoothly to keep right-side characters vibrant */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0C0B0A]/90 via-[#0C0B0A]/55 to-transparent z-10 w-full sm:w-[75%] lg:w-[58%]" />
 
         {/* Bottom vignette ensuring tags and action buttons are crisp and legible */}
         <div className="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-[#0C0B0A]/70 via-[#0C0B0A]/35 to-transparent z-10" />

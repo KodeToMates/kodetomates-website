@@ -12,7 +12,7 @@ const PILLAR_CARDS: StackedCardItem[] = [
     headline: 'Master modern engineering with live practice & mentorship',
     description:
       'Break out of tutorial purgatory. Dive into curated learning paths, live pair-coding sessions, and open workshops covering full-stack web development, AI automation, and system design.',
-    image: '/Image-v1/Home_page/Learn-together.jpg',
+    image: '/image-v2/home/pillar-learn-together.jpg',
     tags: ['Hands-on Labs', 'System Architecture', 'Live Workshops', 'Peer Mentoring'],
     stat: '100% Practical',
     accentColor: '#E4521B',
@@ -25,7 +25,7 @@ const PILLAR_CARDS: StackedCardItem[] = [
     headline: 'Turn your ideas into deployed, production code',
     description:
       'Theory without execution is wasted. Team up with fellow engineers to architect, code, test, and ship production-ready applications, open-source repositories, and client-grade solutions.',
-    image: '/Image-v1/Home_page/build-real-products.jpg',
+    image: '/image-v2/home/pillar-build-products.jpg',
     tags: ['Full-Stack Apps', 'Open Source Repos', 'CI/CD Pipelines', 'Production MVPs'],
     stat: 'Shipped Code',
     accentColor: '#059669',
@@ -38,7 +38,7 @@ const PILLAR_CARDS: StackedCardItem[] = [
     headline: 'Work the way modern high-performing tech teams work',
     description:
       'Software engineering is a multiplayer sport. Experience Git workflows, pull request reviews, Agile sprints, and cross-functional team dynamics alongside frontend, backend, and design peers.',
-    image: '/Image-v1/Home_page/team.jpg',
+    image: '/image-v2/home/pillar-collaborate-team.jpg',
     tags: ['Git & PR Reviews', 'Agile Sprints', 'Pair Programming', 'Community Hub'],
     stat: 'Multiplayer Dev',
     accentColor: '#7C3AED',
@@ -51,7 +51,7 @@ const PILLAR_CARDS: StackedCardItem[] = [
     headline: 'Build a verifiable portfolio, unlock career opportunities',
     description:
       'Prove your skills with real contributions. Turn community projects into proof-of-work case studies, land high-impact tech roles, launch startups, or step up as an engineering mentor.',
-    image: '/Image-v1/Home_page/grow & lead.jpg',
+    image: '/image-v2/home/pillar-grow-lead.jpg',
     tags: ['Career Growth', 'Portfolio Proof', 'Tech Leadership', 'Referral Network'],
     stat: 'Career Impact',
     accentColor: '#D97706',
