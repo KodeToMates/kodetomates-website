@@ -11,7 +11,7 @@ const WHO_WE_WORK_WITH_CARDS: StackedCardItem[] = [
     title: 'Businesses & Founders',
     headline: 'Explore the problem and chart a practical way forward',
     description:
-      'You have an ambitious idea, an inefficient workflow, or an existing web product that needs modernization. We partner with you to unpack the real problem, validate market assumptions, and build resilient software roadmaps that turn vision into measurable business value.',
+      'You have an ambitious idea, an inefficient workflow, or an existing web product that needs modernization. We work with you to unpack the real problem, validate market assumptions, and build resilient software roadmaps that turn vision into measurable business value.',
     image: '/Image-v1/dev_page/business-website.jpg',
     tags: ['Problem Discovery', 'Digital Products', 'Process Improvement', 'Practical Roadmaps'],
     stat: 'Founders',
@@ -44,16 +44,16 @@ const WHO_WE_WORK_WITH_CARDS: StackedCardItem[] = [
     accentColor: '#7C3AED',
   },
   {
-    id: 'mentors',
+    id: 'leaders',
     number: '04',
-    pill: 'Mentors & Leaders',
-    title: 'Mentors & Collaborators',
-    headline: 'Exchange knowledge, offer perspectives, and help teams grow',
+    pill: 'Tech Leads & Collaborators',
+    title: 'Tech Leads & Collaborators',
+    headline: 'Exchange knowledge, offer perspectives, and help teams ship',
     description:
-      'You bring battle-tested industry experience, architectural judgment, and high-leverage technical insight. We create meaningful touchpoints for senior leaders to mentor emerging builders, conduct design critiques, and shape the direction of ambitious digital products.',
+      'You bring battle-tested industry experience, architectural judgment, and high-leverage technical insight. We create meaningful touchpoints for senior engineers to collaborate with emerging builders, conduct design critiques, and shape the direction of ambitious digital products.',
     image: '/Image-v1/Home_page/community-projects.jpg',
     tags: ['Knowledge Exchange', 'Constructive Feedback', 'Technical Guidance', 'Mutual Growth'],
-    stat: 'Mentors',
+    stat: 'Leaders',
     accentColor: '#D97706',
   },
 ]
@@ -66,7 +66,7 @@ export function AboutWhoWeWorkWith() {
       titleLine1="Who we"
       titleLine2='<span className="text-[var(--color-primary-orange)]">work with</span>'
       descriptionParagraphs={[
-        "Great products and enduring digital experiences are never built in isolation. We partner with ambitious founders, inquisitive engineers, thoughtful designers, and experienced mentors who care deeply about craft, transparency, and sustainable execution.",
+        "Great products and enduring digital experiences are never built in isolation. We collaborate with ambitious founders, inquisitive engineers, thoughtful designers, and experienced builders who care deeply about craft, transparency, and sustainable execution.",
         "Whether we are co-creating a new brand platform from scratch, untangling complex web architecture, or hosting knowledge-sharing sessions, our engagements are anchored in mutual respect, direct feedback loops, and measurable impact.",
         "Every collaborator brings a distinct perspective to the table. Explore the different ways we plug into your journey—from high-velocity technical advisory to hands-on engineering sprints.",
       ]}

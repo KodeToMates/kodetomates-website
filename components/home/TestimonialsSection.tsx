@@ -51,9 +51,9 @@ export const TESTIMONIALS: Review[] = [
     id: 4,
     name: 'Mithun',
     role: 'DevOps & Cloud Engineer',
-    affiliation: 'Community Mentor',
+    affiliation: 'Senior Engineer',
     quote:
-      'Being a mentor here pushed me to articulate what I know and learn what I don\'t. The multiplayer approach to engineering is exactly what the industry needs.',
+      'Collaborating here pushed me to articulate what I know and learn what I don\'t. The multiplayer approach to engineering is exactly what the industry needs.',
     imageSrc:
       '/Image-v1/Home_page/testimonils/Mithun.jpg',
     thumbnailSrc:

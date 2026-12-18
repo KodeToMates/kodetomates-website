@@ -11,7 +11,7 @@ export function ContactPageSchema() {
     url: pageUrl,
     name: 'Contact Us | KodeToMates',
     description:
-      'Get in touch with the KodeToMates community. Have a project idea, inquiry, or want to collaborate with builders and mentors? Reach out today.',
+      'Get in touch with KodeToMates. Have a project to build, want to just say hi, or have another inquiry? Reach out today.',
     isPartOf: {
       '@id': `${baseUrl}/#website`,
     },

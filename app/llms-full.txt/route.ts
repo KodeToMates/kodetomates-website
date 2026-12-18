@@ -178,7 +178,7 @@ ${faqsSection}
 
 ## 9. Contact & Inquiries
 
-For project inquiries, technical audits, website redesign consultations, or community partnerships:
+For project inquiries, technical audits, website redesign consultations, or general questions:
 - **Email**: ${siteConfig.contact.email}
 - **Website**: ${baseUrl}/contact
 - **Social**: ${siteConfig.links.instagram}
