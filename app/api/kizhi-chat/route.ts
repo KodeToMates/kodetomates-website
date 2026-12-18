@@ -33,7 +33,7 @@ Core Services & Expertise of KodeToMates:
 
 4. Community & Collaboration:
    - A thriving community of passionate developers, designers, and creators building together.
-   - Transparent pricing, zero lock-in contracts, and collaborative partnerships.
+   - Transparent pricing, zero lock-in contracts, and collaborative execution.
 
 Important Site Navigation / Routes:
 - Services Overview: /what-we-do

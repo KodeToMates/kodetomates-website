@@ -9,11 +9,11 @@ const PILLAR_CARDS: StackedCardItem[] = [
     number: '01',
     pill: 'Learn by Doing',
     title: 'Learn Together',
-    headline: 'Master modern engineering with live practice & mentorship',
+    headline: 'Master modern engineering with live practice & collaboration',
     description:
       'Break out of tutorial purgatory. Dive into curated learning paths, live pair-coding sessions, and open workshops covering full-stack web development, AI automation, and system design.',
     image: '/image-v2/home/pillar-learn-together.jpg',
-    tags: ['Hands-on Labs', 'System Architecture', 'Live Workshops', 'Peer Mentoring'],
+    tags: ['Hands-on Labs', 'System Architecture', 'Live Workshops', 'Peer Collaboration'],
     stat: '100% Practical',
     accentColor: '#E4521B',
   },
@@ -50,7 +50,7 @@ const PILLAR_CARDS: StackedCardItem[] = [
     title: 'Grow & Lead',
     headline: 'Build a verifiable portfolio, unlock career opportunities',
     description:
-      'Prove your skills with real contributions. Turn community projects into proof-of-work case studies, land high-impact tech roles, launch startups, or step up as an engineering mentor.',
+      'Prove your skills with real contributions. Turn community projects into proof-of-work case studies, land high-impact tech roles, launch startups, or step up as a technical lead.',
     image: '/image-v2/home/pillar-grow-lead.jpg',
     tags: ['Career Growth', 'Portfolio Proof', 'Tech Leadership', 'Referral Network'],
     stat: 'Career Impact',

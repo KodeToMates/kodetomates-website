@@ -37,9 +37,9 @@ const PROJECTS_CARDS: StackedCardItem[] = [
     number: '03',
     pill: 'Open Collaboration',
     title: 'Community Projects',
-    headline: 'Open to ideas, partnerships & building together',
+    headline: 'Open to ideas & building together',
     description:
-      "We're open to ideas, partnerships and collaborations. If you have a project idea, a problem to solve, or just want to build production-grade software together — let's build.",
+      "We're open to ideas, projects and collaborations. If you have a project idea, a problem to solve, or just want to build production-grade software together — let's build.",
     image: '/Image-v1/Home_page/community-projects.jpg',
     tags: ['Collaborative Repos', 'Open Source', 'Sprint Hackathons', 'Peer Building'],
     stat: 'Public Repos',

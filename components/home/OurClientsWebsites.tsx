@@ -29,7 +29,7 @@ const CLIENT_WEBSITES: LanyardMember[] = [
     tone: 2, // Brand #FF914D Sunset Orange
     image: '/images/clients/next-is-you.svg',
     imageFit: 'contain',
-    bio: 'Have an ambitious web platform, AI agent, or custom SaaS product to build? Partner with KodeToMates to launch.',
+    bio: 'Have an ambitious web platform, AI agent, or custom SaaS product to build? Build with KodeToMates to launch.',
     tags: ['Custom Web Apps', 'Autonomous Agents', "Let's Build"],
     links: [
       { label: 'Start Project', href: '/contact' },

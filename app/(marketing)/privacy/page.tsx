@@ -60,7 +60,7 @@ const PRIVACY_SECTIONS: LegalSection[] = [
       },
       {
         label: 'Community Collaboration',
-        text: 'Evaluating and onboarding builders, contributors, and partners who reach out to collaborate with KodeToMates.',
+        text: 'Evaluating and onboarding builders and contributors who reach out to collaborate with KodeToMates.',
       },
       {
         label: 'Operating Interactive Features',

@@ -308,7 +308,7 @@ export const KODETOMATES_COLUMNS: FooterColumn[] = [
       { label: "Instagram (@kodetomates)", href: "https://www.instagram.com/kodetomates/" },
       { label: "Join Discord", href: "/contact" },
       { label: "GitHub Open Source", href: "/contact" },
-      { label: "Partner with Us", href: "/contact" },
+      { label: "Build with Us", href: "/contact" },
     ],
   },
 ]

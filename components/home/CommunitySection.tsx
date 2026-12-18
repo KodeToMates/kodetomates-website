@@ -54,7 +54,7 @@ const COMMUNITY_MEMBERS: CommunityMember[] = [
     name: 'Marcus Vance',
     handle: '@marcus_ux',
     role: 'Design Engineer & Creative Dev',
-    badge: 'UI/UX Mentor',
+    badge: 'UI/UX Lead',
     badgeColor: '#E4521B',
     avatarBg: 'from-[#FFB58A] to-[#C83C0C]',
     location: 'Austin, TX',

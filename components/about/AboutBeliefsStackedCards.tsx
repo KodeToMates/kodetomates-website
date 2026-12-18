@@ -61,7 +61,7 @@ const BELIEFS: BeliefItem[] = [
     title: '03. Collaborate openly',
     headline: 'Better questions. Stronger solutions.',
     description:
-      "Great software is never created in isolation. Diverse perspectives ask sharper questions, uncover overlooked edge cases, and spark superior solutions. We cultivate an ego-free environment centered around rigorous peer code reviews, transparent architectural discussions, and empathetic mentorship, ensuring that when one builder levels up, the entire team succeeds together.",
+      "Great software is never created in isolation. Diverse perspectives ask sharper questions, uncover overlooked edge cases, and spark superior solutions. We cultivate an ego-free environment centered around rigorous peer code reviews, transparent architectural discussions, and empathetic collaboration, ensuring that when one builder levels up, the entire team succeeds together.",
     tag: 'Shared Ideas · Peer Code Reviews',
     category: 'COMMUNITY',
     image: '/Image-v1/Home_page/community-projects.jpg',

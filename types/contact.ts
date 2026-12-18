@@ -8,12 +8,8 @@ export interface ContactFormData {
 }
 
 export const CONTACT_SUBJECT_OPTIONS = [
-  'General Inquiry',
-  'Project Collaboration',
-  'Join the Community',
-  'Mentorship & Learning',
-  'Technical Partnership',
-  'Website / App Development',
+  'Build a Project',
+  'Just Hi',
   'Other',
 ] as const
 

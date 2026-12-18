@@ -48,7 +48,7 @@ export function HomeContactSection() {
   })
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText('hello@kodetomates.com')
+    navigator.clipboard.writeText('kodetomates@gmail.com')
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
   }
@@ -162,11 +162,11 @@ export function HomeContactSection() {
            ======================================================== */}
         <div className="absolute inset-0 z-0 pointer-events-none select-none">
           <Image
-            src="/Image-v1/contact-us.jpg"
-            alt="Founders collaborating at a table representing your journey with KodeToMates"
+            src="/image-v2/Contact/lets-connect-workspace.jpg"
+            alt="Friendly KodeToMates developer workspace with Have an idea? Let's talk! and robot holding Let's Connect!"
             fill
             sizes="(max-width: 1320px) 100vw, 1320px"
-            className="object-cover object-[center_35%] filter brightness-[0.68] contrast-[1.08] scale-[1.02]"
+            className="object-cover object-center filter brightness-[0.58] contrast-[1.06] scale-[1.02]"
             priority
           />
 
@@ -226,7 +226,7 @@ export function HomeContactSection() {
                     <div className="w-8 h-8 rounded-full bg-[#7C3AED]/15 border border-[#7C3AED]/30 flex items-center justify-center text-[#A78BFA] shrink-0">
                       <ShieldCheck className="w-4 h-4" />
                     </div>
-                    <span>Direct founder and senior mentor engineering access</span>
+                    <span>Direct founder and senior engineering access</span>
                   </div>
                 </div>
               </div>

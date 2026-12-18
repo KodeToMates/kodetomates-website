@@ -16,16 +16,16 @@ export function ContactInfo() {
   const contactChannels = [
     {
       icon: Mail,
-      iconColor: 'text-[#E4521B]',
-      iconBg: 'bg-[#FF914D]/15',
+      iconColor: 'text-white',
+      iconBg: 'bg-white/20 border border-white/25',
       title: 'Email Directly',
       value: 'kodetomates@gmail.com',
-      description: 'For partnerships, sponsors, and general inquiries.',
+      description: 'For project inquiries and general questions.',
       action: (
         <button
           type="button"
           onClick={handleCopyEmail}
-          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white border border-[#E8E1D9] hover:bg-[#F9F6F0] text-[#E4521B] shadow-2xs transition-all cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white hover:bg-white/90 text-[#E4521B] shadow-2xs transition-all cursor-pointer"
           title="Copy email address"
         >
           {copied ? (
@@ -44,24 +44,24 @@ export function ContactInfo() {
     },
     {
       icon: Clock,
-      iconColor: 'text-[#059669]',
-      iconBg: 'bg-[#10B981]/15',
+      iconColor: 'text-white',
+      iconBg: 'bg-white/20 border border-white/25',
       title: 'Response Promise',
       value: 'Under 24 Hours',
       description: 'Every inquiry is routed directly to a team lead.',
     },
     {
       icon: MessageSquare,
-      iconColor: 'text-[#8B5CF6]',
-      iconBg: 'bg-[#8B5CF6]/15',
+      iconColor: 'text-white',
+      iconBg: 'bg-white/20 border border-white/25',
       title: 'Live Community',
       value: 'Discord & Forums',
-      description: 'Connect with 500+ builders, mentors, and collaborators.',
+      description: 'Connect with 500+ builders and collaborators.',
     },
     {
       icon: Globe,
-      iconColor: 'text-[#3B82F6]',
-      iconBg: 'bg-[#3B82F6]/15',
+      iconColor: 'text-white',
+      iconBg: 'bg-white/20 border border-white/25',
       title: 'Global & Remote',
       value: 'Every Time Zone',
       description: 'Peer collaboration happening 24/7 across the globe.',
@@ -78,9 +78,11 @@ export function ContactInfo() {
               key={channel.title}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
+              whileHover={{ y: -4 }}
               transition={{ duration: 0.4, delay: idx * 0.06 }}
-              className="p-5 rounded-2xl bg-white/80 backdrop-blur-md border border-[#EBE6DC] shadow-[0_4px_16px_rgba(26,24,23,0.02)] hover:shadow-[0_8px_24px_rgba(26,24,23,0.05)] transition-all duration-200 flex flex-col justify-between"
+              className="relative overflow-hidden p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-[#FF914D]/82 via-[#E4521B]/84 to-[#AB003E]/78 backdrop-blur-xl border border-white/35 text-white shadow-[0_14px_34px_rgba(228,82,27,0.22),inset_0_1px_0_rgba(255,255,255,0.45)] hover:shadow-[0_20px_42px_rgba(228,82,27,0.32),inset_0_1px_0_rgba(255,255,255,0.6)] transition-shadow duration-200 flex flex-col justify-between"
             >
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/65 to-transparent" />
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <div className={`w-9 h-9 rounded-xl ${channel.iconBg} flex items-center justify-center shrink-0`}>
@@ -89,15 +91,15 @@ export function ContactInfo() {
                   {channel.action}
                 </div>
 
-                <h3 className="font-sans font-semibold text-[11.5px] text-[#8C847C] uppercase tracking-wider mb-1">
+                <h3 className="font-sans font-semibold text-[11.5px] text-white/85 uppercase tracking-wider mb-1">
                   {channel.title}
                 </h3>
-                <p className="font-sans font-bold text-[14.5px] sm:text-[15px] text-[#1A1817]">
+                <p className="font-sans font-bold tracking-[-0.02em] text-[15px] sm:text-[16px] text-white">
                   {channel.value}
                 </p>
               </div>
 
-              <p className="font-sans text-xs text-[#6B645E] mt-2.5 leading-relaxed">
+              <p className="font-sans text-xs text-white/90 mt-2.5 leading-relaxed">
                 {channel.description}
               </p>
             </motion.div>
