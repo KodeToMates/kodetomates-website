@@ -3,6 +3,7 @@
 import React, { useRef, useState, useEffect, useMemo } from "react"
 import { cn } from "@/lib/utils"
 import Image from "next/image"
+import { smoothScrollTo } from "@/lib/scroll"
 
 export const centralColumnStyle = "w-full max-w-[1380px] mx-auto px-6 sm:px-8 lg:px-10 xl:px-12"
 export const pageYPadding = "py-4 md:py-6 lg:py-8"
@@ -93,12 +94,7 @@ export const ScrollRevealContent = ({
     const target = stepRefs.current[index]
     if (!target) return
 
-    const lenis = (window as unknown as { lenis?: { scrollTo: (target: HTMLElement, opts?: object) => void } }).lenis
-    if (lenis?.scrollTo) {
-      lenis.scrollTo(target, { offset: -120, duration: 0.9 })
-    } else {
-      target.scrollIntoView({ behavior: "smooth", block: "center" })
-    }
+    smoothScrollTo(target, { offset: -120, duration: 0.9 })
   }
 
   return (

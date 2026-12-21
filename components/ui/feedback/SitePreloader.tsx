@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useCallback, useRef, useSyncExternalStore } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { GooeyLoader } from './GooeyLoader'
+import { lockPageScroll, unlockPageScroll } from '@/lib/scroll'
 
 export interface SitePreloaderProps {
   /** Minimum duration in ms before finishing to ensure smooth animation perception (default: 1100ms) */
@@ -31,17 +32,9 @@ function SitePreloaderContent({
   const startTimeRef = useRef<number>(0)
   const animFrameRef = useRef<number | null>(null)
 
-  // Complete preloader and restore scrolling
+  // Complete preloader and let effect cleanup release the scroll lock cleanly
   const handleComplete = useCallback(() => {
     setIsVisible(false)
-    if (typeof document !== 'undefined') {
-      document.body.style.overflow = ''
-      document.documentElement.classList.remove('lenis-stopped')
-    }
-    if (typeof window !== 'undefined') {
-      const win = window as unknown as { lenis?: { start: () => void } }
-      win.lenis?.start?.()
-    }
   }, [])
 
   // Skip handler (Escape key or skip button)
@@ -74,15 +67,8 @@ function SitePreloaderContent({
 
     startTimeRef.current = Date.now()
 
-    // Lock page scroll while preloader is active
-    if (typeof document !== 'undefined') {
-      document.body.style.overflow = 'hidden'
-      document.documentElement.classList.add('lenis-stopped')
-    }
-    if (typeof window !== 'undefined') {
-      const win = window as unknown as { lenis?: { stop: () => void } }
-      win.lenis?.stop?.()
-    }
+    // Lock page scroll while preloader is active (balanced with cleanup below)
+    lockPageScroll()
 
     // Smooth progress simulation with organic curve
     const updateProgress = () => {
@@ -116,9 +102,6 @@ function SitePreloaderContent({
     const handleReplayEvent = () => {
       setProgress(0)
       startTimeRef.current = Date.now()
-      if (typeof document !== 'undefined') {
-        document.body.style.overflow = 'hidden'
-      }
       animFrameRef.current = requestAnimationFrame(updateProgress)
     }
     window.addEventListener('kode:replay-preloader', handleReplayEvent)
@@ -130,14 +113,7 @@ function SitePreloaderContent({
       }
       window.removeEventListener('keydown', handleKeyDown)
       window.removeEventListener('kode:replay-preloader', handleReplayEvent)
-      if (typeof document !== 'undefined') {
-        document.body.style.overflow = ''
-        document.documentElement.classList.remove('lenis-stopped')
-      }
-      if (typeof window !== 'undefined') {
-        const win = window as unknown as { lenis?: { start: () => void } }
-        win.lenis?.start?.()
-      }
+      unlockPageScroll()
     }
   }, [isVisible, minDuration, oncePerSession, handleComplete, handleSkip])
 

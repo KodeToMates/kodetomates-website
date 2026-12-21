@@ -14,6 +14,7 @@ import {
 } from 'framer-motion'
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import { SlitHeading } from '@/components/ui'
+import { smoothScrollTo } from '@/lib/scroll'
 
 export interface StackedCardItem {
   id: string
@@ -112,7 +113,7 @@ export function StackedCardsSection({
     const scrollableDistance = sectionRef.current.offsetHeight - window.innerHeight
     const targets = isThree ? [0.1, 0.52, 0.9] : [0.08, 0.38, 0.65, 0.92]
     const targetY = sectionTop + (targets[index] ?? 0) * scrollableDistance
-    window.scrollTo({ top: targetY, behavior: 'smooth' })
+    smoothScrollTo(targetY, { duration: 0.9 })
   }
 
   // Section height scales with card count (3 cards: 180vh, 4 cards: 215vh) to avoid excessive dead scroll

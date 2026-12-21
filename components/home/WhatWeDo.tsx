@@ -13,6 +13,7 @@ import {
   CheckCircle2,
 } from 'lucide-react'
 import { SlitHeading } from '@/components/ui'
+import { smoothScrollTo } from '@/lib/scroll'
 
 interface ServiceItem {
   id: string
@@ -171,24 +172,7 @@ export function WhatWeDo() {
 
     setActivePillar(id)
 
-    // Check for global Lenis instance
-    const lenisInstance =
-      typeof window !== 'undefined'
-        ? (window as unknown as { lenis?: { scrollTo: (target: HTMLElement | string, options?: object) => void } }).lenis
-        : null
-
-    if (lenisInstance) {
-      lenisInstance.scrollTo(target, { offset: -80, duration: 1.0 })
-    } else {
-      const navOffset = 80
-      const elementPosition = target.getBoundingClientRect().top
-      const offsetPosition = elementPosition + window.pageYOffset - navOffset
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth',
-      })
-    }
+    smoothScrollTo(target, { offset: -80, duration: 1.0 })
 
     try {
       window.history.pushState(null, '', `#${id}`)

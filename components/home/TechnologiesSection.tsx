@@ -843,11 +843,6 @@ export function TechnologiesSection() {
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >
-        {/* Left Edge Gradient Fade Mask */}
-        <div className="absolute top-0 bottom-0 left-0 w-28 sm:w-48 lg:w-72 z-20 pointer-events-none bg-gradient-to-r from-white via-white/95 to-transparent" />
-        {/* Right Edge Gradient Fade Mask */}
-        <div className="absolute top-0 bottom-0 right-0 w-28 sm:w-48 lg:w-72 z-20 pointer-events-none bg-gradient-to-l from-white via-white/95 to-transparent" />
-
         {/* Dual Marquee Track Container */}
         <div className="relative flex flex-col gap-4 sm:gap-5.5">
           {/* ROW 1: Scrolls Left on Scroll Down, Reverses Right on Scroll Up */}

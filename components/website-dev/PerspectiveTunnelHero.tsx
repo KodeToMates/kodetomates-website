@@ -14,6 +14,7 @@ import {
 } from "framer-motion"
 import { ArrowUpRight, ChevronDown } from "lucide-react"
 import { BrandAccentLine, SlitHeading } from "@/components/ui"
+import { smoothScrollTo } from "@/lib/scroll"
 
 export interface TunnelItem {
   src: string
@@ -264,15 +265,7 @@ export function PerspectiveTunnelHero({
   // Interactive scroll prompt click
   const handleScrollPromptClick = () => {
     if (typeof window !== "undefined") {
-      const win = window as unknown as {
-        lenis?: { scrollTo: (target: number | HTMLElement, opts?: object) => void }
-      }
-      const targetY = window.innerHeight * 0.9
-      if (win.lenis?.scrollTo) {
-        win.lenis.scrollTo(targetY, { duration: 1.2 })
-      } else {
-        window.scrollTo({ top: targetY, behavior: "smooth" })
-      }
+      smoothScrollTo(window.innerHeight * 0.9, { duration: 1.2 })
     }
   }
 

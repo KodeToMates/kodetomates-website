@@ -8,22 +8,24 @@ import DoodleCrewFooter, {
   KODETOMATES_CREW,
   KODETOMATES_COLUMNS,
 } from '@/components/ui/doodle-crew-footer'
+import { lockPageScroll, unlockPageScroll } from '@/lib/scroll'
 
 export function Footer() {
   const [activeNotice, setActiveNotice] = useState<string | null>(null)
 
   // Listen for Escape key to close the modal
   useEffect(() => {
+    if (!activeNotice) return
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setActiveNotice(null)
     }
-    if (activeNotice) {
-      window.addEventListener('keydown', handleKeyDown)
-      document.body.style.overflow = 'hidden'
-    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    lockPageScroll()
     return () => {
       window.removeEventListener('keydown', handleKeyDown)
-      document.body.style.overflow = 'unset'
+      unlockPageScroll()
     }
   }, [activeNotice])
 
@@ -89,6 +91,7 @@ export function Footer() {
       <AnimatePresence>
         {activeNotice && (
           <div
+            data-lenis-prevent
             className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md"
             onClick={() => setActiveNotice(null)}
             role="dialog"

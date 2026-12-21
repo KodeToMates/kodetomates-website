@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react'
 import { ArrowUp } from 'lucide-react'
+import { smoothScrollTo } from '@/lib/scroll'
 
 export function ScrollToTop() {
   const [isVisible, setIsVisible] = useState(false)
@@ -36,10 +37,7 @@ export function ScrollToTop() {
   }, [])
 
   const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth',
-    })
+    smoothScrollTo(0, { duration: 1.0 })
   }
 
   // Circular progress math (radius = 20, circumference = 2 * PI * 20 ≈ 125.66)

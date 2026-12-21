@@ -2,11 +2,12 @@
 
 import React from 'react'
 import { CTASection, type CTASectionProps } from '@/components/common/cta'
+import { smoothScrollTo } from '@/lib/scroll'
 
 export function SeoFinalCTA(props: Partial<CTASectionProps> = {}) {
   const scrollToForm = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault()
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    smoothScrollTo(0, { duration: 1.0 })
     const input = document.getElementById('seo-name')
     if (input) {
       setTimeout(() => input.focus(), 600)

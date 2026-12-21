@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useCallback } from "react"
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { onLenisScroll } from "@/lib/scroll"
 
 // Use standard useEffect to ensure clean hydration without layout effect warnings in Next.js
 const useIsomorphicLayoutEffect = useEffect
@@ -453,10 +454,12 @@ export function DishOrbitCarousel({
         select(n - 1, -1)
       })
     }
+    const unsubscribeLenis = onLenisScroll(() => ScrollTrigger.update())
     window.addEventListener("wheel", onWheel, { passive: true })
     stRef.current = trigger
     return () => {
       cancelAnimationFrame(raf)
+      unsubscribeLenis()
       window.removeEventListener("wheel", onWheel)
       trigger.kill()
       stRef.current = null

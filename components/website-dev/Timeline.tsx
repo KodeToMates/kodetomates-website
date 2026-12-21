@@ -11,6 +11,7 @@ import {
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
+import { onLenisScroll } from "@/lib/scroll";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -396,6 +397,8 @@ export function Timeline({
         createItemTimeline(item, startPos, endPos);
       });
 
+      const unsubscribeLenis = onLenisScroll(() => ScrollTrigger.update());
+
       // Force ScrollTrigger to refresh positions after all timelines and DOM elements are registered
       ScrollTrigger.refresh();
 
@@ -406,6 +409,7 @@ export function Timeline({
       window.addEventListener("resize", handleResize);
 
       return () => {
+        unsubscribeLenis();
         Object.values(titleSplits).forEach((split) => split?.revert?.());
         Object.values(descriptionSplits).forEach((split) => split?.revert?.());
         window.removeEventListener("resize", handleResize);

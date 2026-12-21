@@ -13,6 +13,7 @@ import {
 } from '@/types/contact'
 import { validateContactForm } from '@/lib/validations/contact'
 import { TurnstileWidget, useTurnstileField } from '@/components/common/TurnstileWidget'
+import { lockPageScroll, unlockPageScroll } from '@/lib/scroll'
 
 export interface JoinCommunityModalProps {
   isOpen: boolean
@@ -55,8 +56,7 @@ export function JoinCommunityModal({ isOpen, onClose }: JoinCommunityModalProps)
   useEffect(() => {
     if (!isOpen) return
 
-    const originalOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
+    lockPageScroll()
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -66,7 +66,7 @@ export function JoinCommunityModal({ isOpen, onClose }: JoinCommunityModalProps)
 
     window.addEventListener('keydown', handleKeyDown)
     return () => {
-      document.body.style.overflow = originalOverflow
+      unlockPageScroll()
       window.removeEventListener('keydown', handleKeyDown)
     }
   }, [isOpen, handleClose])
@@ -138,6 +138,7 @@ export function JoinCommunityModal({ isOpen, onClose }: JoinCommunityModalProps)
           role="dialog"
           aria-modal="true"
           aria-labelledby="enquiry-modal-title"
+          data-lenis-prevent
           className="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
         >
           {/* Backdrop */}
@@ -157,6 +158,7 @@ export function JoinCommunityModal({ isOpen, onClose }: JoinCommunityModalProps)
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 10 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            data-lenis-prevent
             className="relative w-full max-w-[620px] max-h-[92vh] my-auto rounded-3xl bg-[rgba(15,14,23,0.72)] backdrop-blur-2xl backdrop-saturate-180 p-6 sm:p-8 shadow-[0_24px_60px_rgba(0,0,0,0.6)] z-10 overflow-y-auto border-0"
           >
             {/* Header: Title and Close Button */}
