@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { KizhiChatTrigger } from './KizhiChatTrigger';
 import { KizhiChatWindow } from './KizhiChatWindow';
 import { FloatingInstagramButton } from '@/components/common/FloatingInstagramButton';
@@ -13,23 +13,45 @@ export function KizhiChatWidget() {
   const [isLoading, setIsLoading] = useState(false);
   const [hasUnread, setHasUnread] = useState(false);
 
-  const formatCurrentTime = () => {
-    return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-  };
+  // Refs prevent stale closures on rapid sends, mid-flight resets, or closing while thinking
+  const isOpenRef = useRef(isOpen);
+  const messagesRef = useRef(messages);
+  const requestIdRef = useRef(0);
 
-  const handleToggle = () => {
+  useEffect(() => {
+    isOpenRef.current = isOpen;
+  }, [isOpen]);
+
+  useEffect(() => {
+    messagesRef.current = messages;
+  }, [messages]);
+
+  const formatCurrentTime = () =>
+    new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+  const handleClose = useCallback(() => {
+    setIsOpen(false);
+  }, []);
+
+  const handleToggle = useCallback(() => {
     setIsOpen((prev) => {
       const next = !prev;
       if (next) setHasUnread(false);
       return next;
     });
-  };
+  }, []);
 
-  const handleSendMessage = async (text: string) => {
+  const handleSendMessage = useCallback(async (text: string) => {
+    const trimmed = text.trim();
+    if (!trimmed) return;
+
+    const currentRequestId = ++requestIdRef.current;
+    const historySnapshot = messagesRef.current;
+
     const userMsg: ChatMessage = {
-      id: `user-${Date.now()}`,
+      id: `user-${Date.now()}-${currentRequestId}`,
       sender: 'user',
-      text,
+      text: trimmed,
       timestamp: formatCurrentTime(),
     };
 
@@ -37,9 +59,13 @@ export function KizhiChatWidget() {
     setIsLoading(true);
 
     try {
-      const reply = await sendChatMessage(text, messages);
+      const reply = await sendChatMessage(trimmed, historySnapshot);
+
+      // Ignore responses from conversations that were reset mid-flight
+      if (requestIdRef.current !== currentRequestId) return;
+
       const kizhiMsg: ChatMessage = {
-        id: `kizhi-${Date.now()}`,
+        id: `kizhi-${Date.now()}-${currentRequestId}`,
         sender: 'kizhi',
         text: reply.text,
         timestamp: formatCurrentTime(),
@@ -48,25 +74,34 @@ export function KizhiChatWidget() {
 
       setMessages((prev) => [...prev, kizhiMsg]);
 
-      if (!isOpen) {
+      if (!isOpenRef.current) {
         setHasUnread(true);
       }
     } catch (err) {
+      if (requestIdRef.current !== currentRequestId) return;
       console.error('Failed to get Kizhi chat response:', err);
       const fallbackMsg: ChatMessage = {
-        id: `kizhi-error-${Date.now()}`,
+        id: `kizhi-error-${Date.now()}-${currentRequestId}`,
         sender: 'kizhi',
-        text: "I encountered a brief hiccup connecting to my knowledge base. Feel free to rephrase or reach out to our team directly!",
+        text: "I ran into a brief hiccup. Please try again or email **kodetomates@gmail.com**.",
         timestamp: formatCurrentTime(),
         actionLinks: [{ label: 'Contact Us', href: '/contact' }],
       };
       setMessages((prev) => [...prev, fallbackMsg]);
+      if (!isOpenRef.current) {
+        setHasUnread(true);
+      }
     } finally {
-      setIsLoading(false);
+      if (requestIdRef.current === currentRequestId) {
+        setIsLoading(false);
+      }
     }
-  };
+  }, []);
 
-  const handleReset = () => {
+  const handleReset = useCallback(() => {
+    requestIdRef.current += 1;
+    setIsLoading(false);
+    setHasUnread(false);
     setMessages([
       {
         ...INITIAL_GREETING_MESSAGE,
@@ -74,7 +109,19 @@ export function KizhiChatWidget() {
         timestamp: formatCurrentTime(),
       },
     ]);
-  };
+  }, []);
+
+  // Close popup on Escape key
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen]);
 
   return (
     <>
@@ -88,7 +135,7 @@ export function KizhiChatWidget() {
 
       <KizhiChatWindow
         isOpen={isOpen}
-        onClose={() => setIsOpen(false)}
+        onClose={handleClose}
         messages={messages}
         onSendMessage={handleSendMessage}
         onReset={handleReset}

@@ -4,6 +4,7 @@ import React from 'react'
 import { useRouter } from 'next/navigation'
 import DishOrbitCarousel, { type Dish } from '@/components/ui/dish-orbit-carousel'
 import { SERVICE_PILLARS } from '@/config/what-we-do'
+import { smoothScrollTo } from '@/lib/scroll'
 
 // Map KodeToMates' 4 service pillars into the Orbit Carousel items
 const ORBIT_PILLARS: Dish[] = [
@@ -142,8 +143,7 @@ export function WhatWeDoHero() {
             if (pillar) {
               const elem = document.getElementById(pillar.id)
               if (elem) {
-                const topOffset = elem.getBoundingClientRect().top + window.scrollY - 90
-                window.scrollTo({ top: topOffset, behavior: 'smooth' })
+                smoothScrollTo(elem, { offset: -90, duration: 1.0 })
               }
             }
           }}

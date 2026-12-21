@@ -419,7 +419,10 @@ function OrganisedStructureWorkstation() {
         </div>
 
         {/* File Explorer Tree */}
-        <div className="w-36 sm:w-44 bg-[#181818] border-r border-white/5 p-2 font-mono text-[11px] overflow-y-auto shrink-0 hidden xs:block">
+        <div
+          data-lenis-prevent
+          className="w-36 sm:w-44 bg-[#181818] border-r border-white/5 p-2 font-mono text-[11px] overflow-y-auto shrink-0 hidden xs:block"
+        >
           <div className="text-[10px] font-bold text-white/40 uppercase tracking-wider mb-2 px-1">
             Explorer
           </div>

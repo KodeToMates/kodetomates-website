@@ -6,6 +6,7 @@ import { SplitText } from "gsap/SplitText"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { useGSAP } from "@gsap/react"
 import { cn } from "@/lib/utils"
+import { onLenisScroll } from "@/lib/scroll"
 
 // Ensure plugins are registered
 if (typeof window !== "undefined") {
@@ -118,7 +119,12 @@ export default function TextBlockAnimation({
           `<${duration * 0.4}`
         )
 
+      const unsubscribeLenis = animateOnScroll
+        ? onLenisScroll(() => ScrollTrigger.update())
+        : undefined
+
       return () => {
+        unsubscribeLenis?.()
         split?.revert()
       }
     },

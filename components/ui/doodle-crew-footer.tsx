@@ -3,6 +3,7 @@
 import * as React from "react"
 import NextLink from "next/link"
 import Image from "next/image"
+import { smoothScrollTo } from "@/lib/scroll"
 
 /**
  * Doodle Crew Footer — a site footer drawn like the last page of a sketchbook.
@@ -1023,7 +1024,7 @@ export default function DoodleCrewFooter({
 
   const toTop = () => {
     if (typeof window === "undefined") return
-    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" })
+    smoothScrollTo(0, { duration: 1.0, immediate: reduced })
   }
 
   const hatch = "url(#" + uid + "-hatch)"

@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
+import { onLenisScroll } from '@/lib/scroll'
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger)
@@ -75,12 +76,8 @@ export const FlowArt: React.FC<FlowArtProps> = ({
     () => {
       if (!containerRef.current || reducedMotion) return
 
-      // Connect with Lenis smooth scrolling if present
-      const lenisInstance = typeof window !== 'undefined' ? (window as unknown as { lenis?: { on: (event: string, callback: () => void) => void } }).lenis : undefined
-      const onLenisScroll = () => ScrollTrigger.update()
-      if (lenisInstance?.on) {
-        lenisInstance.on('scroll', onLenisScroll)
-      }
+      // Keep GSAP ScrollTrigger in sync with Lenis and always clean up on unmount
+      const unsubscribeLenis = onLenisScroll(() => ScrollTrigger.update())
 
       const sections = Array.from(
         containerRef.current.querySelectorAll<HTMLElement>('[data-flow-section]'),
@@ -126,6 +123,7 @@ export const FlowArt: React.FC<FlowArtProps> = ({
       ScrollTrigger.refresh()
 
       return () => {
+        unsubscribeLenis()
         triggers.forEach((t) => t.kill())
       }
     },

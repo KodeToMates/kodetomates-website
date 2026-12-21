@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { Home, ArrowLeft } from 'lucide-react'
+import { lockPageScroll, unlockPageScroll } from '@/lib/scroll'
 
 export interface NotFoundPageProps {
   className?: string
@@ -16,15 +17,15 @@ export function NotFoundPage({ className = '', showBackBtn = true }: NotFoundPag
 
   useEffect(() => {
     // Prevent background page from scrolling when 404 is active
-    const originalOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
+    lockPageScroll()
     return () => {
-      document.body.style.overflow = originalOverflow
+      unlockPageScroll()
     }
   }, [])
 
   return (
     <div
+      data-lenis-prevent
       className={`fixed inset-0 z-[9999] bg-white flex flex-col items-center justify-center p-4 sm:p-6 overflow-y-auto font-sans ${className}`}
     >
       <div className="w-full max-w-2xl mx-auto flex flex-col items-center text-center my-auto">
