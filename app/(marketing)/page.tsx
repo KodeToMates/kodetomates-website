@@ -1,4 +1,5 @@
 import { Hero } from '@/components/home/Hero'
+import { HomeIntroAnimation } from '@/components/home/HomeIntroAnimation'
 import { HeroTicker } from '@/components/home/HeroTicker'
 import { FloatingBackground } from '@/components/home/FloatingBackground'
 import { WhatIsKodeToMates } from '@/components/home/WhatIsKodeToMates'
@@ -17,6 +18,9 @@ import { LazySection } from '@/components/ui'
 export default function HomePage() {
   return (
     <div className="relative min-h-screen w-full bg-[linear-gradient(135deg,#FEF3E5_0%,#FDE6D0_100%)] overflow-x-clip overflow-y-visible selection:bg-[#E4521B]/20 selection:text-[#E4521B]">
+      {/* One-time-per-session Three.js logo particle intro (non-blocking for SSR/SEO) */}
+      <HomeIntroAnimation />
+
       {/* Search Engine Optimization: Structured Data JSON-LD Graph */}
       <HomePageSchema />
 

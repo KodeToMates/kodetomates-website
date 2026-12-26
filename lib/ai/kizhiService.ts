@@ -1,4 +1,4 @@
-import { ChatMessage, ActionLink } from '@/components/ai/types';
+import { ChatMessage, ActionLink, SourceRef } from '@/components/ai/types';
 
 export const INITIAL_GREETING_MESSAGE: ChatMessage = {
   id: 'welcome-kizhi',
@@ -47,6 +47,25 @@ export const QUICK_PROMPTS = [
 interface IntentResponse {
   text: string;
   actionLinks?: ActionLink[];
+  sources?: SourceRef[];
+  conversationId?: string;
+  messageId?: number;
+  backend?: string;
+}
+
+export interface StreamHandlers {
+  onMeta?: (meta: {
+    conversationId?: string;
+    actionLinks?: ActionLink[];
+    sources?: SourceRef[];
+    backend?: string;
+  }) => void;
+  onDelta?: (text: string) => void;
+}
+
+export interface ChatContextIds {
+  sessionId?: string;
+  conversationId?: string;
 }
 
 /**
@@ -143,10 +162,14 @@ function resolveFallbackResponse(query: string): IntentResponse {
 
 /**
  * Main chat dispatch function.
- * Connects directly to the live Groq-powered Next.js API route (/api/kizhi-chat).
- * Falls back to the local response helper if offline or rate-limited.
+ * Routes through Next.js /api/kizhi-chat (which proxies to the Rust AI backend when
+ * RUST_AI_URL is configured, and falls back to direct Groq or local responses).
  */
-export async function sendChatMessage(query: string, history: ChatMessage[] = []): Promise<IntentResponse> {
+export async function sendChatMessage(
+  query: string,
+  history: ChatMessage[] = [],
+  context: ChatContextIds = {}
+): Promise<IntentResponse> {
   const isBackendEnabled = process.env.NEXT_PUBLIC_ENABLE_AI_BACKEND !== 'false';
 
   if (isBackendEnabled) {
@@ -154,7 +177,12 @@ export async function sendChatMessage(query: string, history: ChatMessage[] = []
       const response = await fetch('/api/kizhi-chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: query, history }),
+        body: JSON.stringify({
+          message: query,
+          history,
+          sessionId: context.sessionId,
+          conversationId: context.conversationId,
+        }),
       });
 
       if (response.ok) {
@@ -163,6 +191,10 @@ export async function sendChatMessage(query: string, history: ChatMessage[] = []
           return {
             text: data.reply || data.text,
             actionLinks: data.actionLinks,
+            sources: data.sources,
+            conversationId: data.conversationId,
+            messageId: data.messageId,
+            backend: data.backend,
           };
         }
       } else {
@@ -175,4 +207,144 @@ export async function sendChatMessage(query: string, history: ChatMessage[] = []
 
   await new Promise((resolve) => setTimeout(resolve, 350));
   return resolveFallbackResponse(query);
+}
+
+/**
+ * Streaming SSE chat dispatch via `/api/kizhi-chat/stream` (Rust AI `/v1/chat/stream`).
+ * Calls `onDelta` token-by-token as words arrive, falling back cleanly if unavailable.
+ */
+export async function sendChatMessageStream(
+  query: string,
+  history: ChatMessage[] = [],
+  context: ChatContextIds = {},
+  handlers: StreamHandlers = {}
+): Promise<IntentResponse> {
+  const isBackendEnabled = process.env.NEXT_PUBLIC_ENABLE_AI_BACKEND !== 'false';
+  if (!isBackendEnabled) {
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    const fallback = resolveFallbackResponse(query);
+    handlers.onDelta?.(fallback.text);
+    return fallback;
+  }
+
+  try {
+    const response = await fetch('/api/kizhi-chat/stream', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'text/event-stream',
+      },
+      body: JSON.stringify({
+        message: query,
+        history,
+        sessionId: context.sessionId,
+        conversationId: context.conversationId,
+      }),
+    });
+
+    if (!response.ok || !response.body) {
+      return sendChatMessage(query, history, context);
+    }
+
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = '';
+    let accumulated = '';
+    let finalMeta: IntentResponse = { text: '' };
+    let sawError = false;
+
+    const processBlock = (block: string) => {
+      let eventName = 'message';
+      const dataLines: string[] = [];
+
+      for (const rawLine of block.split('\n')) {
+        const line = rawLine.trimEnd();
+        if (line.startsWith('event:')) {
+          eventName = line.slice(6).trim();
+        } else if (line.startsWith('data:')) {
+          dataLines.push(line.slice(5).trim());
+        }
+      }
+
+      if (dataLines.length === 0) return;
+      let parsed: Record<string, unknown>;
+      try {
+        parsed = JSON.parse(dataLines.join('\n')) as Record<string, unknown>;
+      } catch {
+        return;
+      }
+
+      if (eventName === 'meta') {
+        const meta = {
+          conversationId:
+            typeof parsed.conversationId === 'string' ? parsed.conversationId : undefined,
+          actionLinks: Array.isArray(parsed.actionLinks)
+            ? (parsed.actionLinks as ActionLink[])
+            : undefined,
+          sources: Array.isArray(parsed.sources) ? (parsed.sources as SourceRef[]) : undefined,
+          backend: typeof parsed.backend === 'string' ? parsed.backend : undefined,
+        };
+        finalMeta = { ...finalMeta, ...meta };
+        handlers.onMeta?.(meta);
+      } else if (eventName === 'delta') {
+        if (typeof parsed.text === 'string' && parsed.text.length > 0) {
+          accumulated += parsed.text;
+          handlers.onDelta?.(parsed.text);
+        }
+      } else if (eventName === 'done') {
+        const reply =
+          typeof parsed.reply === 'string' && parsed.reply.trim()
+            ? parsed.reply
+            : accumulated;
+        finalMeta = {
+          text: reply,
+          actionLinks: Array.isArray(parsed.actionLinks)
+            ? (parsed.actionLinks as ActionLink[])
+            : finalMeta.actionLinks,
+          sources: Array.isArray(parsed.sources)
+            ? (parsed.sources as SourceRef[])
+            : finalMeta.sources,
+          conversationId:
+            typeof parsed.conversationId === 'string'
+              ? parsed.conversationId
+              : finalMeta.conversationId,
+          messageId: typeof parsed.messageId === 'number' ? parsed.messageId : undefined,
+          backend: finalMeta.backend,
+        };
+      } else if (eventName === 'error') {
+        sawError = true;
+      }
+    };
+
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true }).replace(/\r\n/g, '\n');
+
+      let sepIndex = buffer.indexOf('\n\n');
+      while (sepIndex !== -1) {
+        const block = buffer.slice(0, sepIndex).trim();
+        buffer = buffer.slice(sepIndex + 2);
+        if (block) processBlock(block);
+        sepIndex = buffer.indexOf('\n\n');
+      }
+    }
+
+    if (buffer.trim()) {
+      processBlock(buffer.trim());
+    }
+
+    const finalText = (finalMeta.text || accumulated).trim();
+    if (sawError && !finalText) {
+      return sendChatMessage(query, history, context);
+    }
+    if (!finalText) {
+      return sendChatMessage(query, history, context);
+    }
+
+    return { ...finalMeta, text: finalText };
+  } catch (err) {
+    console.warn('Kizhi stream error, falling back to single-shot chat:', err);
+    return sendChatMessage(query, history, context);
+  }
 }

@@ -59,7 +59,10 @@ export function Navbar() {
           href="/"
           className="flex items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4521B] rounded-full shrink-0"
         >
-          <div className="relative w-9.5 h-9.5 sm:w-11 sm:h-11 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200">
+          <div
+            data-navbar-logo="true"
+            className="relative w-9.5 h-9.5 sm:w-11 sm:h-11 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200"
+          >
             <Image
               src="/Image-v1/KTM_Logos/Primary-Logo.png"
               alt="KodeToMates Mark"

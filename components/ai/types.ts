@@ -5,12 +5,20 @@ export interface ActionLink {
   href: string;
 }
 
+export interface SourceRef {
+  title: string;
+  url: string;
+}
+
 export interface ChatMessage {
   id: string;
   sender: MessageSender;
   text: string;
   timestamp: string;
   actionLinks?: ActionLink[];
+  sources?: SourceRef[];
+  messageId?: number;
+  isStreaming?: boolean;
 }
 
 export interface QuickPrompt {

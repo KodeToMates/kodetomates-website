@@ -343,16 +343,8 @@ export async function GET() {
 
 export async function POST(req: NextRequest) {
   try {
-    const apiKey = process.env.GROQ_API_KEY?.trim();
-    if (!apiKey) {
-      return NextResponse.json(
-        { error: 'Groq API key is not configured.' },
-        { status: 500 }
-      );
-    }
-
     const body = await req.json();
-    const { message, history = [] } = body;
+    const { message, history = [], conversationId, sessionId } = body;
 
     if (!message || typeof message !== 'string') {
       return NextResponse.json(
@@ -366,6 +358,71 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         { error: 'Message cannot be empty.' },
         { status: 400 }
+      );
+    }
+
+    // 1. Proxy to the Rust AI backend when RUST_AI_URL is configured
+    const rustAiUrl = process.env.RUST_AI_URL?.trim().replace(/\/+$/, '');
+    if (rustAiUrl) {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 15_000);
+      try {
+        const rustHeaders: Record<string, string> = {
+          'Content-Type': 'application/json',
+        };
+        const rustApiKey = process.env.RUST_AI_API_KEY?.trim();
+        if (rustApiKey) {
+          rustHeaders['X-AI-Service-Key'] = rustApiKey;
+        }
+        const forwardedFor = req.headers.get('x-forwarded-for') || req.headers.get('x-real-ip');
+        if (forwardedFor) {
+          rustHeaders['X-Forwarded-For'] = forwardedFor;
+        }
+
+        const rustRes = await fetch(`${rustAiUrl}/v1/chat`, {
+          method: 'POST',
+          headers: rustHeaders,
+          signal: controller.signal,
+          body: JSON.stringify({
+            message: trimmedMessage,
+            history,
+            conversation_id: typeof conversationId === 'string' ? conversationId : undefined,
+            session_id: typeof sessionId === 'string' ? sessionId : undefined,
+          }),
+        });
+
+        if (rustRes.ok) {
+          const data = await rustRes.json();
+          if (data?.reply) {
+            return NextResponse.json({
+              reply: data.reply,
+              model: data.model,
+              actionLinks: data.actionLinks,
+              sources: data.sources ?? [],
+              conversationId: data.conversationId,
+              messageId: data.messageId,
+              latencyMs: data.latencyMs,
+              backend: 'rust-ai',
+            });
+          }
+        } else {
+          console.warn(
+            `[Kizhi Proxy] Rust backend returned ${rustRes.status}, falling back to direct Groq.`
+          );
+        }
+      } catch (proxyErr) {
+        console.warn('[Kizhi Proxy] Rust backend unreachable, falling back to direct Groq:', proxyErr);
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
+
+    // 2. Fallback: direct Groq call from Next.js
+    const apiKey = process.env.GROQ_API_KEY?.trim();
+    if (!apiKey) {
+      return NextResponse.json(
+        { error: 'Groq API key is not configured.' },
+        { status: 500 }
       );
     }
 
