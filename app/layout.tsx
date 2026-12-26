@@ -99,6 +99,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: `(function(){var a=['bis_skin_checked','bis_register','data-gr-ext-installed','data-new-gr-c-s-check-loaded','cz-shortcut-listen','fdprocessedid'];function c(){for(var i=0;i<a.length;i++){var e=document.querySelectorAll('['+a[i]+']');for(var j=0;j<e.length;j++){e[j].removeAttribute(a[i]);}}}if(typeof document!=='undefined'){c();try{var o=new MutationObserver(function(m){for(var i=0;i<m.length;i++){if(m[i].type==='attributes'&&a.indexOf(m[i].attributeName)!==-1){m[i].target.removeAttribute(m[i].attributeName);}}});o.observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:a});}catch(e){}}})();`,
           }}
         />
+        {/* Pre-paint white cover on first homepage visit per session so the hero never flashes before the intro overlay mounts */}
+        <script
+          id="intro-prepaint-guard"
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var p=window.location.pathname;if(p!=='/'&&p!=='')return;if(window.sessionStorage.getItem('kodetomates_preloader_seen')==='true')return;var d=document.documentElement;d.classList.add('ktm-intro-pending');window.setTimeout(function(){d.classList.remove('ktm-intro-pending');},3500);}catch(e){}})();`,
+          }}
+        />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
         <meta
           name="google-site-verification"

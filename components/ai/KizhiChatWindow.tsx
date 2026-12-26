@@ -331,10 +331,44 @@ export function KizhiChatWindow({
                         >
                           <div className="space-y-1.5">
                             {renderFormattedText(msg.text, isUser, onClose)}
+                            {msg.isStreaming && (
+                              <span
+                                aria-hidden="true"
+                                className="inline-block w-1.5 h-3.5 rounded-[2px] bg-[#E4521B] animate-pulse align-middle ml-1"
+                              />
+                            )}
                           </div>
 
+                          {/* RAG Source Chips */}
+                          {!msg.isStreaming && msg.sources && msg.sources.length > 0 && (
+                            <div className="mt-2.5 flex flex-wrap items-center gap-1">
+                              <span className="text-[10px] font-sans font-semibold uppercase tracking-wider text-[#9A9188] mr-0.5">
+                                Sources:
+                              </span>
+                              {msg.sources.map((src, srcIdx) =>
+                                src.url && src.url.startsWith('/') ? (
+                                  <Link
+                                    key={`${msg.id}-src-${srcIdx}`}
+                                    href={src.url}
+                                    onClick={onClose}
+                                    className="px-2 py-0.5 rounded-md text-[10.5px] font-sans font-medium bg-[#FAF8F5] text-[#6B645E] hover:text-[#E4521B] border border-[#E8E2D9] hover:border-[#E4521B]/40 transition-colors"
+                                  >
+                                    {src.title}
+                                  </Link>
+                                ) : (
+                                  <span
+                                    key={`${msg.id}-src-${srcIdx}`}
+                                    className="px-2 py-0.5 rounded-md text-[10.5px] font-sans font-medium bg-[#FAF8F5] text-[#6B645E] border border-[#E8E2D9]"
+                                  >
+                                    {src.title}
+                                  </span>
+                                )
+                              )}
+                            </div>
+                          )}
+
                           {/* Action Link Pills */}
-                          {msg.actionLinks && msg.actionLinks.length > 0 && (
+                          {!msg.isStreaming && msg.actionLinks && msg.actionLinks.length > 0 && (
                             <div className="mt-3 pt-2.5 border-t border-[#F0EBE1] flex flex-wrap gap-1.5">
                               {msg.actionLinks.map((link, linkIdx) => (
                                 <Link

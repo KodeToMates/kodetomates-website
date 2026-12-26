@@ -558,3 +558,13 @@ html {
 ::-webkit-scrollbar-corner {
   background: #FAF7F2;
 }
+
+/* Pre-paint white veil for first-visit homepage intro (prevents hero flash before hydration) */
+html.ktm-intro-pending::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: #ffffff;
+  z-index: 99998;
+  pointer-events: auto;
+}
