@@ -70,5 +70,8 @@ export const baseMetadata: Metadata = {
   manifest: '/site.webmanifest',
   verification: {
     google: 'X_gZv45hh9t4oBkEngeNTeq-I-nyjFS1urQgD1dXwBc',
+    other: {
+      'msvalidate.01': 'F39321912AAD0C31438B0B3C58C39B40',
+    },
   },
 }
