@@ -4,7 +4,7 @@ import React from 'react'
 import Link from 'next/link'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, HelpCircle } from 'lucide-react'
-import { SlitHeading } from '@/components/ui'
+import { SlitHeading } from '@/components/ui/brand/SlitHeading'
 import { SERVICE_DECISION_ITEMS } from '@/config/what-we-do'
 
 export function ServiceDecisionGuide() {

@@ -1,4 +1,4 @@
-import { LoaderGooeyBlobs } from '@/components/ui'
+import { LoaderGooeyBlobs } from '@/components/ui/feedback/GooeyLoader'
 
 export default function Loading() {
   return (

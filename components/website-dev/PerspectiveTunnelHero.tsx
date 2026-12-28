@@ -13,7 +13,8 @@ import {
   MotionValue,
 } from "framer-motion"
 import { ArrowUpRight, ChevronDown } from "lucide-react"
-import { BrandAccentLine, SlitHeading } from "@/components/ui"
+import { BrandAccentLine } from "@/components/ui/brand/BrandAccentLine"
+import { SlitHeading } from "@/components/ui/brand/SlitHeading"
 import { smoothScrollTo } from "@/lib/scroll"
 
 export interface TunnelItem {

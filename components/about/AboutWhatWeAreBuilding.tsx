@@ -3,7 +3,8 @@
 import React from 'react'
 import { FlowArt, FlowSection } from '@/components/website-dev/StoryScroll'
 import { ArchitecturalIndexBar } from '@/components/website-dev/ArchitecturalIndexBar'
-import { BrandAccentLine, SlitHeading } from '@/components/ui'
+import { BrandAccentLine } from '@/components/ui/brand/BrandAccentLine'
+import { SlitHeading } from '@/components/ui/brand/SlitHeading'
 import {
   ExampleCardsCarousel,
   ExampleCardItem,

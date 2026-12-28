@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { SlitHeading } from '@/components/ui'
+import { SlitHeading } from '@/components/ui/brand/SlitHeading'
 
 // Definition of each technology item
 interface TechnologyItem {

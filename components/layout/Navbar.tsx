@@ -3,11 +3,16 @@
 import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
+import dynamic from 'next/dynamic'
 import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ChevronDown, Menu, X, ArrowRight } from 'lucide-react'
-import { JoinCommunityModal } from '@/components/common/JoinCommunityModal'
 import { MAIN_NAV_ITEMS, NAVBAR_CTA } from '@/config/navigation'
+
+const JoinCommunityModal = dynamic(
+  () => import('@/components/common/JoinCommunityModal').then((m) => m.JoinCommunityModal),
+  { ssr: false }
+)
 
 export function Navbar() {
   const pathname = usePathname()
@@ -16,7 +21,13 @@ export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [mobileAccordion, setMobileAccordion] = useState<string | null>(null)
   const [joinModalOpen, setJoinModalOpen] = useState(false)
+  const [hasOpenedJoinModal, setHasOpenedJoinModal] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+
+  const openJoinModal = () => {
+    setHasOpenedJoinModal(true)
+    setJoinModalOpen(true)
+  }
 
   // Track window scroll to subtly adjust glassmorphism opacity & shadow
   useEffect(() => {
@@ -30,7 +41,10 @@ export function Navbar() {
 
   // Allow triggering from anywhere on the page via custom event
   useEffect(() => {
-    const handleOpen = () => setJoinModalOpen(true)
+    const handleOpen = () => {
+      setHasOpenedJoinModal(true)
+      setJoinModalOpen(true)
+    }
     window.addEventListener('open-join-modal', handleOpen)
     return () => window.removeEventListener('open-join-modal', handleOpen)
   }, [])
@@ -258,7 +272,7 @@ export function Navbar() {
           <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
             <button
               type="button"
-              onClick={() => setJoinModalOpen(true)}
+              onClick={openJoinModal}
               className="btn-pill-coral inline-flex items-center justify-center px-5 sm:px-6 py-2.5 sm:py-3 rounded-full font-sans font-semibold text-[13.5px] sm:text-[14px] shadow-[0_4px_20px_rgba(228,82,27,0.4)] cursor-pointer transition-all border-0"
             >
               <span>{NAVBAR_CTA.label}</span>
@@ -399,7 +413,7 @@ export function Navbar() {
                 type="button"
                 onClick={() => {
                   setMobileMenuOpen(false)
-                  setJoinModalOpen(true)
+                  openJoinModal()
                 }}
                 className="w-full btn-pill-coral py-2.5 rounded-xl font-sans font-semibold text-sm flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(228,82,27,0.35)] cursor-pointer transition-all border-0"
               >
@@ -410,11 +424,13 @@ export function Navbar() {
         )}
       </AnimatePresence>
 
-      {/* Glassmorphism Join Community Modal */}
-      <JoinCommunityModal
-        isOpen={joinModalOpen}
-        onClose={() => setJoinModalOpen(false)}
-      />
+      {/* Glassmorphism Join Community Modal (loaded on demand) */}
+      {hasOpenedJoinModal && (
+        <JoinCommunityModal
+          isOpen={joinModalOpen}
+          onClose={() => setJoinModalOpen(false)}
+        />
+      )}
     </motion.header>
   )
 }

@@ -1,19 +1,37 @@
+import dynamic from 'next/dynamic'
 import { Hero } from '@/components/home/Hero'
 import { HomeIntroAnimation } from '@/components/home/HomeIntroAnimation'
 import { HeroTicker } from '@/components/home/HeroTicker'
 import { FloatingBackground } from '@/components/home/FloatingBackground'
 import { WhatIsKodeToMates } from '@/components/home/WhatIsKodeToMates'
-import { WhatWeDo } from '@/components/home/WhatWeDo'
-import { BuiltByKodeToMates } from '@/components/home/BuiltByKodeToMates'
-import { OurClientsWebsites } from '@/components/home/OurClientsWebsites'
-// import { TestimonialsSection } from '@/components/home/TestimonialsSection'
-import { DataLivePartnerSection } from '@/components/home/DataLivePartnerSection'
-import { TechnologiesSection } from '@/components/home/TechnologiesSection'
-import { FinalCTASection } from '@/components/home/FinalCTASection'
-import { FAQSection } from '@/components/home/FAQSection'
-import { HomeContactSection } from '@/components/home/HomeContactSection'
 import { HomePageSchema } from '@/components/schema'
-import { LazySection } from '@/components/ui'
+import { LazySection } from '@/components/ui/lazy/LazySection'
+
+// Code-split below-the-fold sections while preserving SSR HTML
+const WhatWeDo = dynamic(() =>
+  import('@/components/home/WhatWeDo').then((m) => m.WhatWeDo)
+)
+const TechnologiesSection = dynamic(() =>
+  import('@/components/home/TechnologiesSection').then((m) => m.TechnologiesSection)
+)
+const BuiltByKodeToMates = dynamic(() =>
+  import('@/components/home/BuiltByKodeToMates').then((m) => m.BuiltByKodeToMates)
+)
+const OurClientsWebsites = dynamic(() =>
+  import('@/components/home/OurClientsWebsites').then((m) => m.OurClientsWebsites)
+)
+const DataLivePartnerSection = dynamic(() =>
+  import('@/components/home/DataLivePartnerSection').then((m) => m.DataLivePartnerSection)
+)
+const FAQSection = dynamic(() =>
+  import('@/components/home/FAQSection').then((m) => m.FAQSection)
+)
+const FinalCTASection = dynamic(() =>
+  import('@/components/home/FinalCTASection').then((m) => m.FinalCTASection)
+)
+const HomeContactSection = dynamic(() =>
+  import('@/components/home/HomeContactSection').then((m) => m.HomeContactSection)
+)
 
 export default function HomePage() {
   return (

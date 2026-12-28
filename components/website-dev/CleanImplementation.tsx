@@ -28,7 +28,8 @@ import {
   Loader2,
   BookOpen,
 } from 'lucide-react'
-import { BrandAccentLine, SlitHeading } from '@/components/ui'
+import { BrandAccentLine } from '@/components/ui/brand/BrandAccentLine'
+import { SlitHeading } from '@/components/ui/brand/SlitHeading'
 import { cn } from '@/lib/utils'
 
 interface ImplementationPillar {

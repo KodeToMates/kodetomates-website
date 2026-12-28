@@ -3,7 +3,7 @@
 import React from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { CheckCircle2, Clock, GitCommit } from 'lucide-react'
-import { SlitHeading } from '@/components/ui'
+import { SlitHeading } from '@/components/ui/brand/SlitHeading'
 import { DELIVERY_PROCESS_STEPS } from '@/config/what-we-do'
 
 export function DeliveryProcessTimeline() {

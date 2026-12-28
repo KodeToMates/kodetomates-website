@@ -3,7 +3,7 @@
 import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ChevronLeft, ChevronRight, Star } from 'lucide-react'
-import { SlitHeading } from '@/components/ui'
+import { SlitHeading } from '@/components/ui/brand/SlitHeading'
 
 // Official Google Multi-Color SVG Icon
 function GoogleLogo({ className = 'w-4 h-4' }: { className?: string }) {

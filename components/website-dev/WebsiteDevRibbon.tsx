@@ -1,7 +1,8 @@
 'use client'
 
 import React from 'react'
-import { InfiniteRibbon, BrandEmblem } from '@/components/ui'
+import { InfiniteRibbon } from '@/components/ui/brand/InfiniteRibbon'
+import { BrandEmblem } from '@/components/ui/brand/BrandEmblem'
 
 export interface WebsiteDevRibbonProps {
   className?: string

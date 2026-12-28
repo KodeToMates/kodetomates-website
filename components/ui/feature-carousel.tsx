@@ -14,7 +14,8 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { SlitHeading, BrandAccentLine } from "@/components/ui";
+import { SlitHeading } from "@/components/ui/brand/SlitHeading";
+import { BrandAccentLine } from "@/components/ui/brand/BrandAccentLine";
 
 export interface FeatureItem {
   id: string;

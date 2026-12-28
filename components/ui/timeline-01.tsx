@@ -3,7 +3,8 @@
 import React from "react";
 import Timeline, { TimelineItem } from "@/components/ui/timeline-01-utils/timeline";
 import { Badge } from "@/components/ui/badge";
-import { SlitHeading, BrandAccentLine } from "@/components/ui";
+import { SlitHeading } from "@/components/ui/brand/SlitHeading";
+import { BrandAccentLine } from "@/components/ui/brand/BrandAccentLine";
 
 export const SEO_APPROACH_TIMELINE_DATA: TimelineItem[] = [
   {

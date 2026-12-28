@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
-import { SlitHeading } from '@/components/ui'
+import { SlitHeading } from '@/components/ui/brand/SlitHeading'
 import { Carousel, Card, CardItem } from '@/components/ui/specials-linear-carousel'
 
 // All primary and regional celebration categories

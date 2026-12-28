@@ -3,7 +3,8 @@
 import React from 'react'
 import Link from 'next/link'
 import Timeline, { JourneyItem } from './Timeline'
-import { BrandAccentLine, SlitHeading } from '@/components/ui'
+import { BrandAccentLine } from '@/components/ui/brand/BrandAccentLine'
+import { SlitHeading } from '@/components/ui/brand/SlitHeading'
 import { ArrowUpRight } from 'lucide-react'
 
 const TOP_PROCESS_STEPS: JourneyItem[] = [

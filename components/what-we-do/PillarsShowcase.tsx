@@ -5,7 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react'
-import { SlitHeading } from '@/components/ui'
+import { SlitHeading } from '@/components/ui/brand/SlitHeading'
 import { SERVICE_PILLARS } from '@/config/what-we-do'
 
 export function PillarsShowcase() {

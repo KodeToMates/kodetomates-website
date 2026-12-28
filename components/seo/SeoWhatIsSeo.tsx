@@ -10,7 +10,8 @@ import {
   CheckCircle2,
   ArrowUpRight,
 } from 'lucide-react'
-import { SlitHeading, BrandAccentLine } from '@/components/ui'
+import { SlitHeading } from '@/components/ui/brand/SlitHeading'
+import { BrandAccentLine } from '@/components/ui/brand/BrandAccentLine'
 
 export function SeoWhatIsSeo() {
   const shouldReduceMotion = useReducedMotion()

@@ -10,7 +10,7 @@ import {
   useReducedMotion,
   MotionValue,
 } from 'framer-motion'
-import { SlitHeading } from '@/components/ui'
+import { SlitHeading } from '@/components/ui/brand/SlitHeading'
 import {
   Compass,
   Code2,

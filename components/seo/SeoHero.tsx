@@ -6,7 +6,8 @@ import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { HeroSparks } from '@/components/home/HeroSparks'
 import { SeoEnquiryForm } from './SeoEnquiryForm'
 import { TrendingUp, Zap, ShieldCheck } from 'lucide-react'
-import { SlitHeading, BrandAccentLine } from '@/components/ui'
+import { SlitHeading } from '@/components/ui/brand/SlitHeading'
+import { BrandAccentLine } from '@/components/ui/brand/BrandAccentLine'
 
 interface SeoHeadingItem {
   lines: string[]

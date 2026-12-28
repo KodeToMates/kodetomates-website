@@ -3,7 +3,8 @@
 import React from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { TestimonialSlider, Review } from './TestimonialSlider'
-import { SlitHeading, BrandAccentLine } from '@/components/ui'
+import { SlitHeading } from '@/components/ui/brand/SlitHeading'
+import { BrandAccentLine } from '@/components/ui/brand/BrandAccentLine'
 
 import { cn } from '@/lib/utils'
 

@@ -1,14 +1,20 @@
 'use client';
 
 import React, { useState, useRef, useEffect, useCallback } from 'react';
+import dynamic from 'next/dynamic';
 import { KizhiChatTrigger } from './KizhiChatTrigger';
-import { KizhiChatWindow } from './KizhiChatWindow';
 import { FloatingInstagramButton } from '@/components/common/FloatingInstagramButton';
 import { ChatMessage } from './types';
 import { INITIAL_GREETING_MESSAGE, sendChatMessageStream } from '@/lib/ai/kizhiService';
 
+const KizhiChatWindow = dynamic(
+  () => import('./KizhiChatWindow').then((m) => m.KizhiChatWindow),
+  { ssr: false }
+);
+
 export function KizhiChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
+  const [hasOpened, setHasOpened] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([INITIAL_GREETING_MESSAGE]);
   const [isLoading, setIsLoading] = useState(false);
   const [hasUnread, setHasUnread] = useState(false);
@@ -62,7 +68,10 @@ export function KizhiChatWidget() {
   const handleToggle = useCallback(() => {
     setIsOpen((prev) => {
       const next = !prev;
-      if (next) setHasUnread(false);
+      if (next) {
+        setHasUnread(false);
+        setHasOpened(true);
+      }
       return next;
     });
   }, []);
@@ -244,14 +253,16 @@ export function KizhiChatWidget() {
         hasUnread={hasUnread}
       />
 
-      <KizhiChatWindow
-        isOpen={isOpen}
-        onClose={handleClose}
-        messages={messages}
-        onSendMessage={handleSendMessage}
-        onReset={handleReset}
-        isLoading={isLoading}
-      />
+      {hasOpened && (
+        <KizhiChatWindow
+          isOpen={isOpen}
+          onClose={handleClose}
+          messages={messages}
+          onSendMessage={handleSendMessage}
+          onReset={handleReset}
+          isLoading={isLoading}
+        />
+      )}
     </>
   );
 }

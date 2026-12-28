@@ -4,7 +4,8 @@ import React from 'react'
 import Link from 'next/link'
 import { FlowArt, FlowSection } from './StoryScroll'
 import { ArchitecturalIndexBar } from './ArchitecturalIndexBar'
-import { BrandAccentLine, SlitHeading } from '@/components/ui'
+import { BrandAccentLine } from '@/components/ui/brand/BrandAccentLine'
+import { SlitHeading } from '@/components/ui/brand/SlitHeading'
 import {
   Zap,
   Layers,

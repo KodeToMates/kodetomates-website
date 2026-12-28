@@ -25,7 +25,9 @@ import {
   Command,
   ShieldCheck,
 } from 'lucide-react'
-import { BrandEmblem, BrandAccentLine, SlitHeading } from '@/components/ui'
+import { BrandEmblem } from '@/components/ui/brand/BrandEmblem'
+import { BrandAccentLine } from '@/components/ui/brand/BrandAccentLine'
+import { SlitHeading } from '@/components/ui/brand/SlitHeading'
 import { cn } from '@/lib/utils'
 
 // ============================================================================

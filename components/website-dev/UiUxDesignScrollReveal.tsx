@@ -6,7 +6,8 @@ import {
   ScrollRevealContentA,
   ItemContent,
 } from './ScrollRevealContent'
-import { BrandAccentLine, SlitHeading } from '@/components/ui'
+import { BrandAccentLine } from '@/components/ui/brand/BrandAccentLine'
+import { SlitHeading } from '@/components/ui/brand/SlitHeading'
 import { ArrowUpRight } from 'lucide-react'
 
 const UI_UX_PILLARS: ItemContent[] = [

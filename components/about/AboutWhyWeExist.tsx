@@ -3,7 +3,7 @@
 import React from 'react'
 import Image from 'next/image'
 import { motion, useReducedMotion } from 'framer-motion'
-import { SlitHeading } from '@/components/ui'
+import { SlitHeading } from '@/components/ui/brand/SlitHeading'
 import { Target, Compass, Sparkles, CheckCircle2 } from 'lucide-react'
 
 export function AboutWhyWeExist() {

@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { ImageStreamHero, StreamImage } from '@/components/ui/image-stream-hero'
-import { BrandAccentLine } from '@/components/ui'
+import { BrandAccentLine } from '@/components/ui/brand/BrandAccentLine'
 import { HeroSparks } from '@/components/home/HeroSparks'
 
 // High-fidelity web redesign showcase imagery

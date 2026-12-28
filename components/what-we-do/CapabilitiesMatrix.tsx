@@ -4,7 +4,7 @@ import React from 'react'
 import Link from 'next/link'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, Layers } from 'lucide-react'
-import { SlitHeading } from '@/components/ui'
+import { SlitHeading } from '@/components/ui/brand/SlitHeading'
 import { CAPABILITIES_MATRIX } from '@/config/what-we-do'
 
 export function CapabilitiesMatrix() {
